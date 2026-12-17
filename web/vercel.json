@@ -1,0 +1,28 @@
+{
+  "redirects": [
+    {
+      "source": "/moderator.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/moderator",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+      ]
+    }
+  ]
+}
