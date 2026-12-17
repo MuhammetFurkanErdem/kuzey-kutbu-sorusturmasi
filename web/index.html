@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071217" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kızıl Kızak" />
+  <title>NOEL-OS v4.2 — Kuzey Kutbu Siber Günlük &amp; Delil Terminali</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-badge">NOEL-OS v4.2</div>
+        <div class="brand-text">
+          <h1>Kuzey Kutbu Delil Terminali</h1>
+          <p class="subtitle" id="activeTeamLabel">VAKA #1224: KIZIL KIZAK • Acil Müdahale Konsolu</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="installPwaBtn" class="btn-ghost btn-install hidden" type="button" title="Uygulamayı telefona yükle">📲 Yükle</button>
+        <button id="transferBtn" class="btn-ghost hidden" type="button" title="İlerlemeyi başka telefona aktar">📤 Aktar</button>
+        <button id="soundToggleBtn" class="btn-ghost btn-icon" type="button" title="Ses efektlerini aç/kapat (Varsayılan kapalı)" aria-label="Ses efektlerini aç veya kapat" aria-pressed="false">🔇</button>
+        <button id="themeToggleBtn" class="btn-ghost btn-icon" type="button" title="Açık/Koyu tema değiştir (Aydınlık kafe modu)" aria-label="Tema değiştir">☀️</button>
+        <button id="resetBtn" class="btn-ghost" type="button" title="Yeni ekip için tüm ilerlemeyi sıfırla">↺ Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">GEÇEN SÜRE</span>
+        <span id="timerDisplay" class="hud-value mono">00:00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">AÇILAN DOSYA</span>
+        <span id="progressDisplay" class="hud-value mono">0 / 3</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">İPUCU</span>
+        <span id="hintCountDisplay" class="hud-value mono">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BAŞLANGIÇ / EKİP EKRANI -->
+    <section id="start-screen" class="panel active start-panel">
+      <div class="start-badge">VAKA #1224 • 24 ARALIK 22:00</div>
+      <h2>Kuzey Kutbu Acil Müdahale Masası</h2>
+      <p class="start-lead">
+        Kalkışa 2 saat kala <strong>ROTA-ÇEKİRDEK</strong> kilitlendi; 4 kıtanın hediye koordinatı <code>0.0000, 0.0000</code> (Okyanusun Ortası!) oldu.
+      </p>
+
+      <ul class="start-rules">
+        <li>📄 <strong>10 delil kartını</strong> bölüşün — gizli rol veya casus yok.</li>
+        <li>🔓 Kağıtlardaki kodlarla 3 dijital kaydı açın.</li>
+        <li>⏱️ Her ipucu <strong>+2 dk ceza</strong> ekler. Süre başlatınca işler.</li>
+      </ul>
+
+      <form id="startForm" class="start-form">
+        <label for="teamNameInput">Ekip / Masa Adınız</label>
+        <input
+          type="text"
+          id="teamNameInput"
+          class="team-input"
+          placeholder="Örn: Kutup Kartalları (Masa 3)"
+          maxlength="40"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-success">🚀 Soruşturmayı Başlat</button>
+      </form>
+    </section>
+
+    <!-- ANA OYUN ALANI -->
+    <div id="game-workspace" class="hidden">
+      <!-- Durum Şeridi -->
+      <section id="statusBanner" class="status-banner alert-danger">
+        <div class="status-dot"></div>
+        <div id="statusText">
+          <strong>SİSTEM KİLİTLİ:</strong> 4 kıtanın koordinatı sıfırlandı. Kağıtlardaki kodlarla günlükleri açın.
+        </div>
+      </section>
+
+      <!-- Sekme Navigasyonu -->
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="stage1" role="tab" aria-selected="true" aria-controls="panel-stage1">
+          <span class="tab-status" id="badge-stage1">🔒</span>
+          <span>1. Sunucu</span>
+        </button>
+        <button class="tab-btn" data-tab="stage2" role="tab" aria-selected="false" aria-controls="panel-stage2">
+          <span class="tab-status" id="badge-stage2">🔒</span>
+          <span>2. Donanım</span>
+        </button>
+        <button class="tab-btn" data-tab="stage3" role="tab" aria-selected="false" aria-controls="panel-stage3">
+          <span class="tab-status" id="badge-stage3">🔒</span>
+          <span>3. Gizli Rota</span>
+        </button>
+        <button class="tab-btn" data-tab="final" role="tab" aria-selected="false" aria-controls="panel-final">
+          <span class="tab-status" id="badge-final">🔒</span>
+          <span>Final</span>
+        </button>
+      </nav>
+
+      <!-- BÖLÜM 1 -->
+      <section id="panel-stage1" class="panel active" role="tabpanel">
+        <div class="panel-head">
+          <h2>BÖLÜM 1 // Sunucu Odası A Günlüğü (<span class="mono">AUTH_LOG_24DEC</span>)</h2>
+          <span class="tag" id="tag-stage1">KİLİTLİ</span>
+        </div>
+
+        <div id="lock-stage1" class="lock-box">
+          <p>
+            <code>EVRAK #A1</code> biçimine göre kodu girin:
+            <code>[Bakım Portu]-[Bozulan Kıta]-[Çekirdek Kodu]</code>
+          </p>
+          <form class="code-form" data-stage="1">
+            <input
+              type="text"
+              id="input-stage1"
+              class="code-input mono"
+              placeholder="Örn: XXXX-X-XXXXX"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+            <button type="submit" class="btn-primary">Kilidi Aç</button>
+          </form>
+          <div id="msg-stage1" class="feedback" aria-live="polite"></div>
+
+          <div class="hint-area">
+            <button type="button" class="btn-hint" data-hint-stage="1">💡 İpucu İste (<span id="hint-rem-1">0/3</span>) • +2 dk</button>
+            <div id="hints-stage1" class="hint-list"></div>
+          </div>
+        </div>
+
+        <div id="content-stage1" class="unlocked-content hidden">
+          <div class="unlock-banner">✓ ERİŞİM ONAYLANDI — Sunucu Odası A (SVR-01) Günlüğü Çözüldü</div>
+          <pre class="log-block">[24.12 — 21:38:12 UTC+0] KAPI_GİRİŞ    | Oda: SVR-01 (Sunucu Odası A) | Kart: ELF-104 (Elif Karadağ)
+[24.12 — 21:41:05 UTC+0] CİHAZ_BAĞL    | Port: 1225 (USB Bakım Cihazı) | Cihaz Kodu (MAC): A4:C9:12
+[24.12 — 21:42:00 UTC+0] YAMA_YÜKLENDİ | Dosya: rota_tatbikat.patch      | İmza: ekaradag (ROTA-ÇEKİRDEK)
+[24.12 — 21:42:01 UTC+0] KRİTİK_UYARI  | 4 kıtanın koordinatı 0.0000, 0.0000 (Okyanusun Ortası) oldu!
+[24.12 — 21:43:18 UTC+0] KAPI_ÇIKIŞ    | Oda: SVR-01 (Sunucu Odası A) | Kart: ELF-104</pre>
+
+          <div class="callout-warning">
+            <strong>⚠️ KONUM ÇELİŞKİSİ ŞÜPHESİ:</strong>
+            Yukarıdaki kapı kaydında geçen kartın sahibini masadaki personel ifadeleri ve
+            fiziksel belgelerle karşılaştırın. Aynı saatte iki farklı yerde bulunan kişinin kartı kopyalanmıştır!
+            <br /><br />
+            <strong>Bölüm 2 Erişim Kodu:</strong>
+            <code>[Doğrulanan Gerçek Tesis Kodu]-[Kopyalanan Kart ID]-[Cihaz Kodu Son 2 Hane]</code>
+          </div>
+
+          <button type="button" class="btn-next" data-next-tab="stage2">Bölüm 2: Donanım &amp; Sensör'e Geç →</button>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2 -->
+      <section id="panel-stage2" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>BÖLÜM 2 // Donanım &amp; Tesis Sensör Arşivi (<span class="mono">HW_SENSOR_DUMP</span>)</h2>
+          <span class="tag" id="tag-stage2">KİLİTLİ</span>
+        </div>
+
+        <div id="prereq-stage2" class="prereq-box">
+          Bu modüle geçmeden önce <strong>Bölüm 1: Sunucu Günlüğü</strong> kilidini açmanız gerekir.
+        </div>
+
+        <div id="lock-stage2" class="lock-box hidden">
+          <details class="ref-drawer">
+            <summary>📄 Bölüm 1 Günlüğünü Hatırla (Sunucu Odası A)</summary>
+            <pre class="log-block ref-log">[21:38:12] KAPI_GİRİŞ    | SVR-01 | Kart: ELF-104 (Elif Karadağ)
+[21:41:05] CİHAZ_BAĞL    | Port: 1225 | Cihaz Kodu (MAC): A4:C9:12
+[21:42:00] YAMA_YÜKLENDİ | rota_tatbikat.patch | İmza: ekaradag
+[21:43:18] KAPI_ÇIKIŞ    | SVR-01 | Kart: ELF-104</pre>
+          </details>
+          <p>
+            Bölüm 1 günlüğündeki saatleri masadaki delillerle çapraz kontrol ederek 3 parçalı kodu oluşturun:
+            <br /><code>[Doğrulanan Gerçek Tesis Kodu]-[Kopyalanan Kart ID]-[Cihaz Kodu Son 2 Hane]</code>
+          </p>
+          <ul class="code-guide">
+            <li><strong>Doğrulanan Gerçek Tesis Kodu:</strong> Kartı kopyalanan kişinin Sunucu Odası A'da göründüğü saatlerde <em>fiziksel kanıtla gerçekte bulunduğu</em> birimin kodu <em>(kağıtlar)</em>.</li>
+            <li><strong>Kopyalanan Kart ID:</strong> Bölüm 1'de Sunucu Odası'nda görünmesine rağmen aynı saatte başka yerde olduğu kanıtlanan personelin kartı <em>(Bölüm 1 + kağıtlar)</em>.</li>
+            <li><strong>Cihaz Kodu Son 2 Hane:</strong> Sunucu Odası A'ya takılan şüpheli USB cihazının kodunun son 2 hanesi <em>(Bölüm 1 günlüğü)</em>.</li>
+          </ul>
+          <form class="code-form" data-stage="2">
+            <input
+              type="text"
+              id="input-stage2"
+              class="code-input mono"
+              placeholder="Erişim kodunu girin..."
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+            <button type="submit" class="btn-primary">Kilidi Aç</button>
+          </form>
+          <div id="msg-stage2" class="feedback" aria-live="polite"></div>
+
+          <div class="hint-area">
+            <button type="button" class="btn-hint" data-hint-stage="2">💡 İpucu İste (<span id="hint-rem-2">0/3</span>) • +2 dk</button>
+            <div id="hints-stage2" class="hint-list"></div>
+          </div>
+        </div>
+
+        <div id="content-stage2" class="unlocked-content hidden">
+          <div class="unlock-banner">✓ ERİŞİM ONAYLANDI — Donanım Envanteri ve Sensör Kayıtları Açıldı</div>
+
+          <div class="evidence-grid">
+            <div class="subcard">
+              <h3>1. USB Bakım Cihazı Zimmet Kaydı</h3>
+              <pre class="log-block">CİHAZ ADI   : KIVILCIM-BRIDGE-07
+CİHAZ KODU  : A4:C9:12
+ZİMMETLİ    : Sena "Kıvılcım" Yılmaz (ELF-317)
+ÖZELLİK     : Personel kartı kopyalama (RFID) modülü dahili.</pre>
+            </div>
+
+            <div class="subcard">
+              <h3>2. Geyik Ahırı (AHR-03) Sensör Kaydı</h3>
+              <pre class="log-block">SAAT ARALIĞI   : 24.12 — 21:00 ile 22:00 arası
+KAPI GEÇİŞİ    : 0 (Kayıt Yok)
+BAKIM OTURUMU  : 0 (Hiçbir teknisyen bağlanmadı)
+SENSÖR DURUMU  : Normal (Arıza kaydı yok)</pre>
+            </div>
+          </div>
+
+          <div class="subcard" style="margin-top:12px;">
+            <h3>3. Ek Güvenlik Kaydı — Arka Ofis "Uslu/Yaramaz" Terminali (21:40)</h3>
+            <pre class="log-block">PERSONEL : Bora Demir (ELF-209)
+İŞLEM    : Kendi adını "Yaramaz" listesinden "Uslu"ya taşımaya çalıştı (Başarısız!)
+NOT      : ROTA-ÇEKİRDEK sabotajıyla ilgisi yok — utandığı için yerini gizlemiş.</pre>
+          </div>
+
+          <div class="callout-info">
+            <strong>🗺️ KAMERA ARIZASI &amp; KÖR NOKTA ROTA ANALİZİ:</strong>
+            <pre class="log-block" style="margin-top:8px;">[24.12 — 21:36:10] KAMERA_ARIZA | #CAM-04 (Kuzey Tüneli): Kısa devre! 21:36–21:46 arası KAYIT YOK.
+[24.12 — 21:37:00] HAREKET_İZİ  | Fail, Teknik Atölye (ATK) çıkışından Sunucu Odası A (SVR-01) kapısına
+                                | hiçbir aktif kameraya VE hiçbir personele/tanığa görünmeden ulaşmıştır!</pre>
+            <p style="margin:8px 0 0 0; font-size:13.5px;">
+              Failin geçtiği koridor kapılarının tampon belleğinden gizli günlüğü kurtarmak için <strong><code>EVRAK #H6</code></strong>
+              (Yerleşke Krokisi) ile masadaki vardiya/kamera kayıtlarını çapraz kontrol edip <strong>Bölüm 3</strong>'ü açın.
+            </p>
+          </div>
+
+          <button type="button" class="btn-next" data-next-tab="stage3">Bölüm 3: Gizli Rota &amp; Günlük'e Geç →</button>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3 -->
+      <section id="panel-stage3" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>BÖLÜM 3 // Kör Nokta Tampon Belleği &amp; Gizli Günlük (<span class="mono">ROTA_KURTARMA</span>)</h2>
+          <span class="tag" id="tag-stage3">KİLİTLİ</span>
+        </div>
+
+        <div id="prereq-stage3" class="prereq-box">
+          Bu modüle geçmeden önce <strong>Bölüm 2: Donanım &amp; Sensör</strong> kilidini açmanız gerekir.
+        </div>
+
+        <div id="lock-stage3" class="lock-box hidden">
+          <details class="ref-drawer">
+            <summary>📄 Bölüm 2 Kamera Arıza &amp; Rota Notunu Hatırla</summary>
+            <pre class="log-block ref-log">[21:36:10] #CAM-04 (Kuzey Tüneli): Kısa devre! 21:36–21:46 arası KAYIT YOK.
+[21:37:00] Fail, Teknik Atölye (ATK) → Sunucu Odası A (SVR-01) arasında
+           hiçbir aktif kameraya ve hiçbir tanığa görünmeden ilerledi.</pre>
+          </details>
+          <p>
+            Failin kimliğini ve kameralara/tanıklara yakalanmadan izlediği koridor rotasını birleştirin:
+            <br /><code>[Gerçek Fail Kart ID]-[Gizli Rota Kapı Kodları]</code>
+          </p>
+          <ul class="code-guide">
+            <li><strong>Gerçek Fail Kart ID:</strong> Bölüm 2'deki donanım zimmeti ve tesis kayıtlarıyla kesinleşen failin kartı <em>(Bölüm 2)</em>.</li>
+            <li><strong>Gizli Rota Kapı Kodları:</strong> <code>EVRAK #H6</code> krokisinde <strong>Teknik Atölye (ATK) → Sunucu Odası A (SVR-01)</strong> yönünde aktif kameralardan ve tanıklı odalardan kaçınarak geçilen kapı kodları sırası <em>(#H6 + #G8 + #F5 + Bölüm 2)</em>.</li>
+          </ul>
+          <form class="code-form" data-stage="3">
+            <input
+              type="text"
+              id="input-stage3"
+              class="code-input mono"
+              placeholder="Erişim kodunu girin..."
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+            <button type="submit" class="btn-primary">Kilidi Aç</button>
+          </form>
+          <div id="msg-stage3" class="feedback" aria-live="polite"></div>
+
+          <div class="hint-area">
+            <button type="button" class="btn-hint" data-hint-stage="3">💡 İpucu İste (<span id="hint-rem-3">0/3</span>) • +2 dk</button>
+            <div id="hints-stage3" class="hint-list"></div>
+          </div>
+        </div>
+
+        <div id="content-stage3" class="unlocked-content hidden">
+          <div class="unlock-banner">✓ ERİŞİM ONAYLANDI — Gizli Geliştirici Günlüğü ve Yama Kaynağı Kurtarıldı</div>
+
+          <div class="subcard">
+            <h3>Sena Yılmaz'ın Notu (24 Aralık 21:05)</h3>
+            <p class="diary-text">
+              "Yönetim <strong>AURORA2</strong> bütçemi 'somut açık yok' diye reddetti. 21:10'da Elif'in masasına bakım
+              kutusu bırakırken kartını kopyaladım; 21:42'de tatbikat yamasını yükleyeceğim. Tam <strong>21:55</strong>'te
+              otomatik geri alacak şekilde ayarladım — Noel kalkışına tek bir zarar gelmeden herkes AURORA2'nin şart olduğunu görecek!"
+            </p>
+          </div>
+
+          <div class="subcard" style="margin-top:14px;">
+            <h3>Sistem Otomatik Geri Alma Kaydı</h3>
+            <pre class="log-block">HEDEF BÖLGELER       : Avrupa, Asya, Kuzey Amerika, Afrika
+SUNUCU SAATİ         : UTC+0 (Kuzey Kutbu)
+AYARLANAN HEDEF SAAT : 21:55
+AKTİF TEST AYARI     : YEREL_TEST (UTC+3 / +3 SAAT)
+PLANLANAN GERİ ALMA  : 00:55 (Beklemede — Kalkış: 00:00)</pre>
+          </div>
+
+          <div class="callout-success">
+            <strong>🎯 KANITLAR TAMAMLANDI!</strong> Final Raporu'nu onaylayıp Noel Baba'nın kızağını kurtarın.
+          </div>
+
+          <button type="button" class="btn-next" data-next-tab="final">Final Raporu'na Geç →</button>
+        </div>
+      </section>
+
+      <!-- FİNAL RAPORU -->
+      <section id="panel-final" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <h2>FİNAL RAPORU // ROTA-ÇEKİRDEK Acil Kurtarma</h2>
+          <span class="tag" id="tag-final">KİLİTLİ</span>
+        </div>
+
+        <div id="prereq-final" class="prereq-box">
+          Final Raporu'nu açmak ve ROTA-ÇEKİRDEK kilidini kaldırmak için önce <strong>Bölüm 3: Gizli Rota</strong>
+          kilidini açmanız gerekir.
+        </div>
+
+        <div id="final-form-wrapper" class="hidden">
+          <p class="final-intro">
+            4 soruyu doğru yanıtlayın; yetkisiz yama geri alınsın ve Noel kalkışı başlasın.
+          </p>
+
+          <form id="finalForm" class="final-form">
+            <div class="question-group">
+              <label for="q1">1. Sızmayı gerçekleştiren <strong>gerçek fail</strong> kimdir?</label>
+              <select id="q1" required>
+                <option value="">-- Seçiniz --</option>
+                <option value="elif">Elif "Elfi" Karadağ (ELF-104) — Baş Rota Mimarı</option>
+                <option value="bora">Bora "Buzul" Demir (ELF-209) — Veri Tabanı Sorumlusu</option>
+                <option value="sena">Sena "Kıvılcım" Yılmaz (ELF-317) — Ağ &amp; Donanım Teknisyeni</option>
+                <option value="mert">Mert "Çıngırak" Arslan (ELF-422) — Lojistik Şefi</option>
+                <option value="zeynep">Zeynep "Kutup" Kaya (ELF-508) — YZ Skorlama Analisti</option>
+              </select>
+            </div>
+
+            <div class="question-group">
+              <label for="q2">2. Kartı kopyalanarak suç kimin üzerine yıkılmaya çalışıldı?</label>
+              <select id="q2" required>
+                <option value="">-- Seçiniz --</option>
+                <option value="elif">Elif "Elfi" Karadağ (ELF-104)</option>
+                <option value="bora">Bora "Buzul" Demir (ELF-209)</option>
+                <option value="sena">Sena "Kıvılcım" Yılmaz (ELF-317)</option>
+                <option value="mert">Mert "Çıngırak" Arslan (ELF-422)</option>
+                <option value="zeynep">Zeynep "Kutup" Kaya (ELF-508)</option>
+              </select>
+            </div>
+
+            <div class="question-group">
+              <label for="q3">3. Sisteme sızmak için kullanılan <strong>yöntem ve araç</strong> nedir?</label>
+              <select id="q3" required>
+                <option value="">-- Seçiniz --</option>
+                <option value="wifi">İnternet üzerinden uzaktan şifre kırma saldırısı</option>
+                <option value="usb">Kart Kopyalama + Port 1225 USB Bakım Cihazı (A4:C9:12)</option>
+                <option value="gps">Kızak GPS antenine Port 4430 üzerinden sahte sinyal</option>
+                <option value="backup">Yedekleme ünitesinin Port 8080 bağlantısından veri silme</option>
+              </select>
+            </div>
+
+            <div class="question-group">
+              <label for="q4">4. Sistemin kilitlenmesinin <strong>asıl nedeni ve hatası</strong> nedir?</label>
+              <select id="q4" required>
+                <option value="">-- Seçiniz --</option>
+                <option value="grinch">Noel'i iptal etmek için kasıtlı fidye saldırısı</option>
+                <option value="aurora_tz">AURORA2 projesini onaylatmak için tatbikat + unutulan +3 saat (UTC+3) ayarı</option>
+                <option value="power">Geyik Ahırı'ndaki elektrik kesintisi yüzünden sistem arızası</option>
+                <option value="ai">Uslu/Yaramaz yapay zeka listesinin hata verip sistemi kilitlemesi</option>
+              </select>
+            </div>
+
+            <button type="submit" id="finalSubmitBtn" class="btn-success">🚀 Raporu Onayla ve Kızağı Kurtar</button>
+            <div id="msg-final" class="feedback" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div id="victory-screen" class="victory-box hidden">
+          <div class="victory-icon">🎄🛷✨</div>
+          <div class="victory-team" id="finalTeam">EKİP</div>
+          <h2>ROTA-ÇEKİRDEK KURTARILDI! NOEL BABA KALKIŞA HAZIR!</h2>
+          <p>
+            Tebrikler! Yama geri alındı ve 4 kıtanın koordinatları düzeldi. Sena'nın <strong>AURORA2</strong> raporu
+            ise tatil sonrası (bu kez usulüne uygun şekilde!) değerlendirilmek üzere kayda alındı.
+          </p>
+
+          <div class="score-grid">
+            <div class="score-card">
+              <span>HAM SÜRE</span>
+              <strong id="finalRawTime" class="mono">--:--</strong>
+            </div>
+            <div class="score-card">
+              <span>İPUCU CEZASI</span>
+              <strong id="finalPenalty" class="mono">00:00</strong>
+            </div>
+            <div class="score-card highlight">
+              <span>NET YARIŞMA SÜRESİ</span>
+              <strong id="finalNetTime" class="mono">--:--</strong>
+            </div>
+            <div class="score-card">
+              <span>EKİP DERECESİ</span>
+              <strong id="finalRank">--</strong>
+            </div>
+          </div>
+
+          <button type="button" id="copyScoreBtn" class="btn-copy">📋 Yarışma Sonucunu Kopyala</button>
+          <div id="copyFeedback" class="feedback ok" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CİHAZLAR ARASI DURUM AKTARMA MODALI -->
+  <div id="transferModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="transferModalTitle">📤 İlerlemeyi Başka Telefona Aktar</h3>
+        <button type="button" id="closeTransferBtn" class="btn-ghost btn-icon" aria-label="Kapat">✕</button>
+      </div>
+      <p class="modal-desc">
+        Şarjınız azaldıysa veya başka telefona geçecekseniz aşağıdaki QR kodu diğer telefondan okutun ya da bağlantıyı gönderin.
+      </p>
+      <div id="transferQrWrap" class="transfer-qr-wrap hidden">
+        <img id="transferQrImg" alt="Durum aktarım QR kodu" />
+      </div>
+      <input type="text" id="transferUrlInput" class="transfer-url mono" readonly aria-label="Aktarım bağlantısı" />
+      <div class="modal-actions">
+        <button type="button" id="copyTransferBtn" class="btn-primary">📋 Bağlantıyı Kopyala</button>
+        <button type="button" id="shareTransferBtn" class="btn-success hidden">📲 Paylaş</button>
+      </div>
+      <div id="transferFeedback" class="feedback ok" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Yazılım Geliştirme Kulübü Noel Sosyal Etkinliği • VAKA #1224: KIZIL KIZAK
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

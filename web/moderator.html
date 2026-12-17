@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Moderatör Panosu — VAKA #1224: KIZIL KIZAK</title>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <style>
+    :root {
+      --bg: #071217;
+      --card: #0e1d25;
+      --elev: #132732;
+      --border: #234252;
+      --text: #e6f1f5;
+      --muted: #93b0be;
+      --crimson: #e11d48;
+      --pine: #10b981;
+      --ice: #38bdf8;
+      --gold: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #102a36 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 16px 14px 40px 14px;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--crimson), #b91c1c);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: "Consolas", monospace;
+    }
+
+    h1 {
+      margin: 4px 0 0 0;
+      font-size: 20px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--elev);
+      border-color: var(--ice);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1.15fr 1fr; }
+    }
+
+    .box {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .box h2 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: var(--ice);
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 8px 0 4px 0;
+    }
+
+    textarea, input {
+      width: 100%;
+      background: #061015;
+      border: 1.5px solid var(--border);
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      font-size: 13px;
+      font-family: "Consolas", monospace;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      min-height: 44px;
+      width: 100%;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+
+    .btn-green { background: linear-gradient(135deg, var(--pine), #047857); }
+    .btn-ghost {
+      width: auto;
+      min-height: 38px;
+      margin-top: 0;
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .btn-ghost:hover { border-color: var(--crimson); color: #fff; }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      min-height: 18px;
+    }
+    .feedback.ok { color: #6ee7b7; }
+    .feedback.err { color: #fda4af; }
+
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .mono { font-family: "Consolas", monospace; }
+    .net-cell { font-weight: 800; color: #6ee7b7; font-size: 15px; }
+    .rank-cell { font-weight: 800; white-space: nowrap; }
+    .del-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .del-btn:hover { border-color: var(--crimson); color: #fda4af; }
+
+    .speech-card {
+      background: var(--elev);
+      border-left: 4px solid var(--pine);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .speech-card h3 { margin: 0 0 8px 0; color: #6ee7b7; font-size: 16px; }
+    .speech-card ol { margin: 0; padding-left: 20px; }
+    .speech-card li { margin-bottom: 8px; font-size: 14.5px; }
+
+    details {
+      background: rgba(225, 29, 72, 0.1);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #fda4af;
+      font-size: 14px;
+    }
+
+    .ans-list {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .ans-list li { margin-bottom: 5px; }
+    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <span class="badge">MODERATÖR ARACI</span>
+        <h1>VAKA #1224: KIZIL KIZAK — Etkinlik &amp; Skor Panosu</h1>
+      </div>
+      <a href="./index.html" class="btn btn-ghost" style="text-decoration:none; display:inline-flex; align-items:center;">← Oyuncu Terminali</a>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="board">🏆 Canlı Liderlik Tablosu</button>
+      <button type="button" class="tab-btn" data-tab="speech">🎤 1 Dakikalık Açılış &amp; Cevaplar</button>
+    </nav>
+
+    <!-- LİDERLİK TABLOSU -->
+    <section id="panel-board" class="panel active">
+      <div class="grid-2">
+        <div class="box">
+          <h2>1. WhatsApp / Grup Sonucunu Yapıştır</h2>
+          <textarea id="pasteInput" placeholder="Ekibin 'Sonucu Kopyala' mesajını buraya yapıştırın...&#10;&#10;Örn:&#10;Ekip: Masa 3&#10;Ham Süre: 24:15&#10;İpucu Cezası: +04:00 (2 ipucu)&#10;Net Yarışma Süresi: 28:15"></textarea>
+          <button type="button" id="parseBtn" class="btn btn-green">➕ Mesajdan Otomatik Ekle</button>
+          <div id="parseFeedback" class="feedback"></div>
+        </div>
+
+        <form id="manualForm" class="box">
+          <h2>2. Veya Manuel Skor Ekle</h2>
+          <label for="mTeam">Ekip / Masa Adı</label>
+          <input type="text" id="mTeam" placeholder="Örn: Kutup Kartalları (Masa 2)" required />
+          <div class="row">
+            <div>
+              <label for="mTime">Ham Süre (DK:SN)</label>
+              <input type="text" id="mTime" class="mono" placeholder="25:30" required />
+            </div>
+            <div>
+              <label for="mHints">İpucu Sayısı</label>
+              <input type="number" id="mHints" min="0" max="9" value="0" required />
+            </div>
+          </div>
+          <button type="submit" class="btn">➕ Manuel Ekle (+2 dk/ipucu)</button>
+          <div id="manualFeedback" class="feedback"></div>
+        </form>
+      </div>
+
+      <div class="board-head">
+        <h2 style="margin:0; font-size:17px;">🏅 Anlık Masa Sıralaması (Net Süreye Göre)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="copyBoardBtn" class="btn btn-ghost">📋 Sıralamayı Kopyala</button>
+          <button type="button" id="clearBoardBtn" class="btn btn-ghost">↺ Tabloyu Temizle</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Ekip</th>
+              <th>Ham Süre</th>
+              <th>İpucu (+Ceza)</th>
+              <th>Net Süre</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+      <div id="boardFeedback" class="feedback ok"></div>
+    </section>
+
+    <!-- 1 DAKİKALIK AÇILIŞ KONUŞMA KARTI -->
+    <section id="panel-speech" class="panel">
+      <div class="speech-card">
+        <h3>🎤 Kafe Açılış Konuşması (Masalara 1 Dakikada Okuyun)</h3>
+        <ol>
+          <li><strong>Hoş geldiniz!</strong> Tarih 24 Aralık 22:00. Noel Baba'nın kalkışına 2 saat kala hediye dağıtım sistemi kilitlendi ve 4 kıtanın koordinatı okyanusun ortasına sıfırlandı.</li>
+          <li><strong>Gizli rol veya casus yok:</strong> Her masa tek bir dedektif ekibi! Masanızdaki 10 karışık kartı hemen aranızda bölüşün; elinizdeki saatleri, isimleri ve kodları yüksek sesle paylaşıp ortak panoya not edin.</li>
+          <li><strong>Tek telefon yeterli:</strong> Her masadan 1 kişi <code>EVRAK #K0</code>'daki QR kodu telefonla okutacak, ekip adını yazıp <em>"Soruşturmayı Başlat"</em> diyecek.</li>
+          <li><strong>Kağıt + Telefon birlikte çalışır:</strong> Kağıtlardan bulduğunuz 3 erişim kodunu telefona girerek gizli kayıtları açın, en sonunda Final Raporu'ndaki 4 soruyu doğru yanıtlayıp kızağı kurtarın.</li>
+          <li><strong>Yarışma kuralı:</strong> Takılırsanız telefondan ipucu alabilirsiniz ama her ipucu sürenize <strong>+2 dakika ceza</strong> ekler. Bitirince <em>"Sonucu Kopyala"</em> deyip kulüp grubuna atın. <strong>Başarılar!</strong></li>
+        </ol>
+      </div>
+
+      <details>
+        <summary>🔐 Moderatör Hızlı Cevap Anahtarı (Oyuncuların Yanında Açmayın!)</summary>
+        <ul class="ans-list">
+          <li><strong>Bölüm 1 Kodu:</strong> <code class="mono">1225-4-KUTUP</code> (Port <code>1225</code>, <code>4</code> bozuk kıta, <code>#D7</code> en erken → en geç baş harfler <code>KUTUP</code>)</li>
+          <li><strong>Bölüm 2 Kodu:</strong> <code class="mono">KNT-02-ELF-104-12</code> (Doğrulanan gerçek tesis <code>KNT-02</code>, Kopyalanan kart <code>ELF-104</code>, Cihaz kodu <code>A4:C9:12</code> son 2 hane <code>12</code>)</li>
+          <li><strong>Yanlış İz (Red Herring):</strong> Bora (<code>ELF-209</code>) 21:36–21:46 arası kaybolur ama Bölüm 2'de kendini "Uslu" listesine çekmeye çalışırken yakalandığı ortaya çıkar — masum!</li>
+          <li><strong>Bölüm 3 Kodu:</strong> <code class="mono">ELF-317-B4-M7-R9</code> (Fail Kart <code>ELF-317</code> + <code>#H6</code> krokisinde <code>#CAM-04</code> arızalı olduğu için tek kör nokta rotası: <code>ATK → B4 → Kuzey Tüneli → M7 → Bakım Holü → R9 → SVR-01</code>)</li>
+          <li><strong>Final Raporu:</strong> 1) Sena Yılmaz (<code>ELF-317</code>) • 2) Elif Karadağ (<code>ELF-104</code>) • 3) Kart Kopyalama + Port 1225 USB Bakım Cihazı (<code>A4:C9:12</code>) • 4) AURORA2 tatbikatı + unutulan <code>+3 saat</code> (UTC+3) ayarı</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const KEY = "kizil_kizak_moderator_board_v1";
+
+      let entries = [];
+      try {
+        entries = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (!Array.isArray(entries)) entries = [];
+      } catch {
+        entries = [];
+      }
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch {}
+      }
+
+      function parseMMSS(str) {
+        const m = String(str || "").trim().match(/^(\d{1,3}):([0-5]\d)$/);
+        if (!m) return null;
+        return Number(m[1]) * 60 + Number(m[2]);
+      }
+
+      function fmtSec(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      }
+
+      function medal(idx) {
+        if (idx === 0) return "🥇 1.";
+        if (idx === 1) return "🥈 2.";
+        if (idx === 2) return "🥉 3.";
+        return `${idx + 1}.`;
+      }
+
+      function sortedEntries() {
+        return [...entries].sort((a, b) => (a.netSec - b.netSec) || (a.hints - b.hints));
+      }
+
+      function render() {
+        const body = document.getElementById("boardBody");
+        const list = sortedEntries();
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="6" class="empty">Henüz sonuç eklenmedi. Ekipler bitirdikçe mesajlarını yukarı yapıştırın.</td></tr>';
+          return;
+        }
+        body.innerHTML = "";
+        list.forEach((item, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="rank-cell">${medal(idx)}</td>
+            <td><strong></strong></td>
+            <td class="mono">${fmtSec(item.rawSec)}</td>
+            <td class="mono">${item.hints} (+${item.hints * 2}dk)</td>
+            <td class="mono net-cell">${fmtSec(item.netSec)}</td>
+            <td><button type="button" class="del-btn" data-id="${item.id}" title="Sil">✕</button></td>
+          `;
+          tr.querySelector("strong").textContent = item.team;
+          body.appendChild(tr);
+        });
+      }
+
+      // Sekmeler
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab));
+        });
+      });
+
+      // Mesaj ayrıştırma
+      document.getElementById("parseBtn").addEventListener("click", () => {
+        const text = document.getElementById("pasteInput").value;
+        const fb = document.getElementById("parseFeedback");
+        const teamM = text.match(/Ekip\s*:\s*(.+)/i);
+        const rawM = text.match(/Ham\s+Süre\s*:\s*(\d{1,3}:[0-5]\d)/i);
+        const hintsM = text.match(/\((\d+)\s*ipucu\)/i);
+        const netM = text.match(/Net\s+Yarışma\s+Süresi\s*:\s*(\d{1,3}:[0-5]\d)/i);
+
+        const rawSec = rawM ? parseMMSS(rawM[1]) : null;
+        const hints = hintsM ? Number(hintsM[1]) : 0;
+        const netSec = netM ? parseMMSS(netM[1]) : (rawSec !== null ? rawSec + hints * 120 : null);
+
+        if (!teamM || rawSec === null || netSec === null) {
+          fb.className = "feedback err";
+          fb.textContent = "Mesaj okunamadı. 'Ekip:' ve 'Ham Süre: DK:SN' satırlarının bulunduğundan emin olun.";
+          return;
+        }
+
+        entries.push({
+          id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+          team: teamM[1].trim(),
+          rawSec,
+          hints,
+          netSec
+        });
+        save();
+        render();
+        document.getElementById("pasteInput").value = "";
+        fb.className = "feedback ok";
+        fb.textContent = `✓ "${teamM[1].trim()}" liderlik tablosuna eklendi!`;
+      });
+
+      // Manuel ekleme
+      document.getElementById("manualForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("manualFeedback");
+        const team = document.getElementById("mTeam").value.trim();
+        const rawSec = parseMMSS(document.getElementById("mTime").value);
+        const hints = Math.max(0, Number(document.getElementById("mHints").value) || 0);
+
+        if (!team || rawSec === null) {
+          fb.className = "feedback err";
+          fb.textContent = "Süreyi DK:SN biçiminde girin (örn: 25:30).";
+          return;
+        }
+
+        entries.push({
+          id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+          team,
+          rawSec,
+          hints,
+          netSec: rawSec + hints * 120
+        });
+        save();
+        render();
+        e.target.reset();
+        fb.className = "feedback ok";
+        fb.textContent = `✓ "${team}" eklendi!`;
+      });
+
+      // Satır silme
+      document.getElementById("boardBody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".del-btn");
+        if (!btn) return;
+        entries = entries.filter((x) => x.id !== btn.dataset.id);
+        save();
+        render();
+      });
+
+      // Sıralamayı kopyala
+      document.getElementById("copyBoardBtn").addEventListener("click", async () => {
+        const list = sortedEntries();
+        const fb = document.getElementById("boardFeedback");
+        if (!list.length) {
+          fb.textContent = "Kopyalanacak sonuç yok.";
+          return;
+        }
+        const lines = ["🏆 VAKA #1224: KIZIL KIZAK — FİNAL SIRALAMASI", ""];
+        list.forEach((item, idx) => {
+          lines.push(`${medal(idx)} ${item.team} — Net: ${fmtSec(item.netSec)} (Ham: ${fmtSec(item.rawSec)}, ${item.hints} ipucu)`);
+        });
+        const out = lines.join("\n");
+        try {
+          await navigator.clipboard.writeText(out);
+          fb.textContent = "✓ Sıralama panoya kopyalandı!";
+        } catch {
+          window.prompt("Sıralamayı kopyalayın:", out);
+        }
+      });
+
+      // Tabloyu temizle
+      document.getElementById("clearBoardBtn").addEventListener("click", () => {
+        if (!entries.length) return;
+        if (!window.confirm("Liderlik tablosundaki tüm kayıtlar silinsin mi?")) return;
+        entries = [];
+        save();
+        render();
+        document.getElementById("boardFeedback").textContent = "";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

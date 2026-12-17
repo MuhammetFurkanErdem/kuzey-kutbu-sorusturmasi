@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102a36"/>
+      <stop offset="100%" stop-color="#071217"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="url(#ring)" stroke-width="18"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#234252" stroke-width="6" stroke-dasharray="12 10"/>
+  <!-- North Pole Cyber Snowflake / Compass -->
+  <g stroke="#e6f1f5" stroke-width="14" stroke-linecap="round">
+    <line x1="256" y1="112" x2="256" y2="400"/>
+    <line x1="112" y1="256" x2="400" y2="256"/>
+    <line x1="154" y1="154" x2="358" y2="358"/>
+    <line x1="358" y1="154" x2="154" y2="358"/>
+  </g>
+  <g stroke="#38bdf8" stroke-width="10" stroke-linecap="round" fill="none">
+    <polyline points="228,144 256,172 284,144"/>
+    <polyline points="228,368 256,340 284,368"/>
+    <polyline points="144,228 172,256 144,284"/>
+    <polyline points="368,228 340,256 368,284"/>
+  </g>
+  <circle cx="256" cy="256" r="44" fill="#e11d48" stroke="#071217" stroke-width="10"/>
+  <circle cx="256" cy="256" r="14" fill="#fff"/>
+</svg>

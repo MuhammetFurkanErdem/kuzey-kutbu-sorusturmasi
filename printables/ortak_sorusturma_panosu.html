@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAKA #1224: KIZIL KIZAK — Ortak Soruşturma Panosu</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --red: #991b1b;
+      --green: #14532d;
+      --border: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background: #e5e7eb;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .toolbar {
+      max-width: 1120px;
+      margin: 0 auto 16px auto;
+      background: #111827;
+      color: #f9fafb;
+      padding: 14px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar h1 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .toolbar p {
+      margin: 3px 0 0 0;
+      font-size: 12.5px;
+      color: #d1d5db;
+    }
+
+    .print-btn {
+      background: #14532d;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .board {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 2.5px solid var(--ink);
+      padding: 18px 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .board-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+    }
+
+    .board-header .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .team-box {
+      border: 1.5px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12px;
+      min-width: 240px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px 0;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid #6b7280;
+      padding: 7px 6px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .mono {
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    .checkbox-col {
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .code-slot {
+      border: 2px dashed var(--red);
+      background: #fef2f2;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .code-slot:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-slot-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .write-line {
+      border-bottom: 1.5px solid #111;
+      height: 22px;
+      margin-top: 2px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .time-slot {
+      border: 1px solid #6b7280;
+      padding: 6px;
+      min-height: 74px;
+      font-size: 11.5px;
+    }
+
+    .time-slot strong {
+      display: block;
+      border-bottom: 1px dashed #9ca3af;
+      margin-bottom: 4px;
+      font-family: "Consolas", monospace;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .final-box {
+      border: 2px solid var(--green);
+      background: #f0fdf4;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .final-box strong {
+      color: var(--green);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 7mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .board {
+        max-width: 100%;
+        box-shadow: none;
+        padding: 10px 12px;
+        border-width: 2px;
+      }
+
+      .board-header {
+        padding-bottom: 7px;
+        margin-bottom: 9px;
+      }
+
+      .board-header h2 {
+        font-size: 17.5px;
+      }
+
+      .grid-layout {
+        gap: 10px;
+      }
+
+      .panel {
+        padding: 8px 10px;
+        border-color: #111827;
+      }
+
+      .panel h3 {
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      table {
+        font-size: 11px;
+      }
+
+      th, td {
+        padding: 5px 5px;
+        border-color: #1f2937;
+      }
+
+      tbody td[style*="height"] {
+        height: 28px !important;
+      }
+
+      .code-slot {
+        padding: 6px 8px;
+        margin-bottom: 6px;
+        border-color: #111827;
+      }
+
+      .write-line {
+        height: 18px;
+      }
+
+      .timeline {
+        margin-top: 8px;
+        gap: 6px;
+      }
+
+      .time-slot {
+        min-height: 54px;
+        padding: 5px;
+        font-size: 10.5px;
+        border-color: #1f2937;
+      }
+
+      .final-grid {
+        margin-top: 8px;
+        gap: 8px;
+      }
+
+      .final-box {
+        padding: 6px 8px;
+        font-size: 11px;
+        border-color: #111827;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <h1>Ortak Soruşturma Panosu (Tek Sayfa — A4 Yatay / A3)</h1>
+      <p>Masanın ortasına koyun. Tüm ekip şüphelileri, saatleri ve web terminali kodlarını burada ortaklaşa işaretlesin.</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Panoyu Yazdır (A4 Yatay)</button>
+  </div>
+
+  <main class="board">
+    <header class="board-header">
+      <div>
+        <h2>❄️ VAKA #1224: KIZIL KIZAK — ORTAK SORUŞTURMA PANOSU</h2>
+        <div class="sub">Kuzey Kutbu Acil Siber Müdahale Masası • 24 Aralık 22:00 • Gizli Rol Yok, Ortak Ekip</div>
+      </div>
+      <div class="team-box">
+        <strong>Ekip / Masa Adı:</strong> _______________________<br />
+        <strong>Başlangıç Saati:</strong> ________ &nbsp; <strong>İpucu Sayısı:</strong> ____
+      </div>
+    </header>
+
+    <div class="grid-layout">
+      <!-- SOL: ŞÜPHELİ MATRİSİ -->
+      <section class="panel">
+        <h3><span>1. Şüpheli &amp; Alibi Çapraz Kontrol Tablosu</span><span>21:00 – 22:00</span></h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Personel &amp; Kart</th>
+              <th style="width:24%;">İddia Ettiği Yer</th>
+              <th style="width:36%;">Doğrulanan Kanıt / Çelişki Notu</th>
+              <th style="width:18%;">Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Elif Karadağ</strong><br /><span class="mono">ELF-104</span></td>
+              <td></td>
+              <td style="height:36px;"></td>
+              <td class="checkbox-col">☐ Aklandı<br />☐ Şüpheli</td>
+            </tr>
+            <tr>
+              <td><strong>Bora Demir</strong><br /><span class="mono">ELF-209</span></td>
+              <td></td>
+              <td style="height:36px;"></td>
+              <td class="checkbox-col">☐ Aklandı<br />☐ Şüpheli</td>
+            </tr>
+            <tr>
+              <td><strong>Sena Yılmaz</strong><br /><span class="mono">ELF-317</span></td>
+              <td></td>
+              <td style="height:36px;"></td>
+              <td class="checkbox-col">☐ Aklandı<br />☐ Şüpheli</td>
+            </tr>
+            <tr>
+              <td><strong>Mert Arslan</strong><br /><span class="mono">ELF-422</span></td>
+              <td></td>
+              <td style="height:36px;"></td>
+              <td class="checkbox-col">☐ Aklandı<br />☐ Şüpheli</td>
+            </tr>
+            <tr>
+              <td><strong>Zeynep Kaya</strong><br /><span class="mono">ELF-508</span></td>
+              <td></td>
+              <td style="height:36px;"></td>
+              <td class="checkbox-col">☐ Aklandı<br />☐ Şüpheli</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SAĞ: WEB TERMİNALİ ERİŞİM KODLARI -->
+      <section class="panel">
+        <h3><span>2. Web Terminali Erişim Kodları</span><span>KİLİTLER</span></h3>
+        <div class="code-slot">
+          <div class="code-slot-title">BÖLÜM 1 — Sunucu Odası A Günlüğü</div>
+          <div style="font-size:11px; color:#4b5563;">Biçim: [Port]-[Bozulan Kıta]-[Çekirdek Kodu]</div>
+          <div class="write-line"></div>
+        </div>
+        <div class="code-slot">
+          <div class="code-slot-title">BÖLÜM 2 — Donanım &amp; Tesis Sensör Kaydı</div>
+          <div style="font-size:11px; color:#4b5563;">Bölüm 1 günlüğü açıldığında terminaldeki biçime göre doldurun</div>
+          <div class="write-line"></div>
+        </div>
+        <div class="code-slot">
+          <div class="code-slot-title">BÖLÜM 3 — Gizli Rota &amp; Geliştirici Günlüğü</div>
+          <div style="font-size:11px; color:#4b5563;">Bölüm 2 açıldığında ortaya çıkan fail + gizli geçiş rotası</div>
+          <div class="write-line"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ZAMAN ÇİZELGESİ -->
+    <section class="panel" style="margin-top:12px;">
+      <h3><span>3. Kritik Zaman Çizelgesi (24 Aralık Gecesi)</span><span>KRONOLOJİ</span></h3>
+      <div class="timeline">
+        <div class="time-slot"><strong>20:10 – 21:15</strong></div>
+        <div class="time-slot"><strong>21:30 – 21:37</strong></div>
+        <div class="time-slot"><strong>21:38 – 21:40</strong></div>
+        <div class="time-slot"><strong>21:41 – 21:43</strong></div>
+        <div class="time-slot"><strong>21:44 – 22:00</strong></div>
+      </div>
+    </section>
+
+    <!-- FİNAL RAPORU TASLAĞI -->
+    <section class="final-grid">
+      <div class="final-box">
+        <strong>Final 1 &amp; 2 — Gerçek Fail ve Yanıltılan İz</strong>
+        Gerçek Fail: ___________________ &nbsp; Yanıltılan Kişi: _______________
+      </div>
+      <div class="final-box">
+        <strong>Final 3 &amp; 4 — Sızma Yöntemi ve Kilidin Asıl Nedeni</strong>
+        Yöntem &amp; Hata: ___________________________________________________
+      </div>
+    </section>
+  </main>
+</body>
+</html>
