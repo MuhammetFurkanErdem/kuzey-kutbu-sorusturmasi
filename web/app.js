@@ -45,19 +45,19 @@
 
   const HINTS = {
     1: [
-      "İpucu 1/3: EVRAK #A1'deki 3 parçalı formatı inceleyin. Her parça masadaki farklı bir kağıtta (#C2, #B4, #D7) gizli.",
-      "İpucu 2/3: #C2'de ROTA-ÇEKİRDEK'e açık tek bakım portunu bulun. #B4'te yalnızca koordinatı 0.0000, 0.0000 olan kıtaları sayın. #D7 peçetesindeki maddeleri en erken saatten en geçe doğru dizip baş harfleri okuyun.",
-      "İpucu 3/3: Bakım Portu = 1225, Bozulan Kıta = 4, En erken → en geç baş harfler = KUTUP. Erişim kodu: 1225-4-KUTUP"
+      "İpucu 1/3: İhtiyacınız olan 3 parça tek bir kağıtta değil; masadaki teknik şema, dağıtım durumu ve el yazısı notlar arasında dağılmış durumda.",
+      "İpucu 2/3: Bağlantı şemasında yama yüklemeye açık tek bir hat var. Haritada ise yalnızca koordinatı sıfırlanan bölgeleri sayın.",
+      "İpucu 3/3: 5 harfli çekirdek kodu için peçetedeki saatleri en erken saatten en geçe doğru sıralayıp her satırın ilk harfine bakın; sonra bulduğunuz 3 parçayı sırayla birleştirin."
     ],
     2: [
-      "İpucu 1/3: Bölüm 1 logundaki giriş-çıkış saat aralığını, EVRAK #F5 (Kantin Fişi) ve EVRAK #E3 (İfadeler) ile karşılaştırın.",
-      "İpucu 2/3: Elif (ELF-104) o saatlerde fiziksel olarak Kantin'de olduğuna göre Sunucu Odası'na giren kişi onun kartını kopyalamıştır. Kantin'in tesis kodunu EVRAK #G8 tablosundan bulun.",
-      "İpucu 3/3: Doğrulanan Gerçek Tesis Kodu = KNT-02, Kopyalanan Kart = ELF-104, Cihaz kodunun (A4:C9:12) son 2 hanesi = 12. Erişim kodu: KNT-02-ELF-104-12"
+      "İpucu 1/3: Bölüm 1 günlüğündeki kapı giriş-çıkış saatlerine dikkat edin. Aynı dakikalarda o kişi başka bir yerde görünüyor olabilir mi?",
+      "İpucu 2/3: Bir personel aynı anda iki farklı birimde bulunamayacağına göre, fiziksel fiş veya kamera kaydıyla doğrulanan konumun tesis kodunu yerleşke listesinden bulun.",
+      "İpucu 3/3: İlk parça o kişinin gerçekte bulunduğu birimin tesis kodu, ikinci parça o kişinin kart numarası, üçüncü parça ise Bölüm 1'deki şüpheli USB cihaz kodunun son 2 hanesidir."
     ],
     3: [
-      "İpucu 1/3: İlk parça Bölüm 2'deki cihaz zimmeti ve boş ahır kaydıyla kesinleşen failin Kart ID'sidir. Rota için EVRAK #H6 krokisinde ATK'dan SVR-01'e giden tüm yolları inceleyin.",
-      "İpucu 2/3: Kantin'de #CAM-KNT2, Ana Hol'de #CAM-01 aktif. Paketleme (PKT-04) ve Arşiv'de (ARV-05) kamera yok ama EVRAK #G8'e göre tanıklar var! Bölüm 2'de hangi kameranın kısa devre yapıp kapandığına bakın.",
-      "İpucu 3/3: #CAM-04 (Kuzey Tüneli) arızalı olduğu için tek kör nokta rotası: ATK → B4 → Kuzey Tüneli → M7 → Bakım Holü → R9 → SVR-01. Kod: ELF-317-B4-M7-R9"
+      "İpucu 1/3: İlk parça için Bölüm 2'deki cihaz zimmeti ile sensör kayıtlarını karşılaştırıp ifadesi tamamen çöken kişiyi belirleyin.",
+      "İpucu 2/3: Kat planında kamerasız görünen koridorlar sizi yanıltmasın — o saatte vardiya kayıtlarına göre içeride çalışan veya nöbette olan birileri var mı kontrol edin.",
+      "İpucu 3/3: Bölüm 2'de kısa devre yüzünden geçici olarak kapanan kameranın bulunduğu koridoru takip edin; Teknik Atölye'den Sunucu Odası A'ya giderken geçtiğiniz kapı kodlarını failin kart koduyla birleştirin."
     ]
   };
 

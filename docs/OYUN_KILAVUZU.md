@@ -128,14 +128,14 @@ Web Terminali'nin **Final Raporu** sekmesinde ekip aşağıdaki 4 seçimi doğru
 Aşağıdaki ipuçları Web Terminali'ne gömülüdür; moderatör gerekirse sözlü olarak da kullanabilir:
 
 - **Bölüm 1 İpuçları:**
-  1. `#A1` raporundaki 3 parçalı şablonu inceleyin. Her parça farklı bir evrakta (`#C2`, `#B4`, `#D7`) gizli.
-  2. `#B4` tablosunda sadece koordinatı `0.0000, 0.0000` olan kıtaları sayın. `#D7` peçetesindeki maddeleri en erken saatten en geçe doğru dizin.
-  3. Port: `1225`, Bozulan kıta: `4`, en erken → en geç baş harfler: `KUTUP` → Kod: `1225-4-KUTUP`.
+  1. İhtiyacınız olan 3 parça tek bir kağıtta değil; masadaki teknik şema, dağıtım durumu ve el yazısı notlar arasında dağılmış durumda.
+  2. Bağlantı şemasında yama yüklemeye açık tek bir hat var. Haritada ise yalnızca koordinatı sıfırlanan bölgeleri sayın.
+  3. 5 harfli çekirdek kodu için peçetedeki saatleri en erken saatten en geçe doğru sıralayıp her satırın ilk harfine bakın; sonra bulduğunuz 3 parçayı sırayla birleştirin.
 - **Bölüm 2 İpuçları:**
-  1. Bölüm 1 logundaki `21:38–21:43` zaman aralığını, `#F5` Kantin fişi ve `#E3` ifadeleriyle karşılaştırın.
-  2. Elif (`ELF-104`) `21:39`'da fiziksel olarak Kantin'de olduğuna göre Sunucu Odası'na giren kişi kartını kopyalamıştır. Kantin'in tesis kodunu `#G8`'den bulun.
-  3. Doğrulanan gerçek tesis kodu `KNT-02`, kopyalanan kart `ELF-104`, cihaz kodunun (`A4:C9:12`) son 2 hanesi `12` → Kod: `KNT-02-ELF-104-12`.
+  1. Bölüm 1 günlüğündeki kapı giriş-çıkış saatlerine dikkat edin. Aynı dakikalarda o kişi başka bir yerde görünüyor olabilir mi?
+  2. Bir personel aynı anda iki farklı birimde bulunamayacağına göre, fiziksel fiş veya kamera kaydıyla doğrulanan konumun tesis kodunu yerleşke listesinden bulun.
+  3. İlk parça o kişinin gerçekte bulunduğu birimin tesis kodu, ikinci parça o kişinin kart numarası, üçüncü parça ise Bölüm 1'deki şüpheli USB cihaz kodunun son 2 hanesidir.
 - **Bölüm 3 İpuçları:**
-  1. İlk parça Bölüm 2'deki cihaz zimmeti ve boş ahır kaydıyla kesinleşen failin Kart ID'sidir. Rota için `#H6` krokisinde `ATK`'dan `SVR-01`'e giden tüm yolları inceleyin.
-  2. Kantin'de `#CAM-KNT2`, Ana Hol'de `#CAM-01` aktif. Paketleme (`PKT-04`) ve Arşiv'de (`ARV-05`) kamera yok ama `#G8`'e göre tanıklar var! Bölüm 2'de hangi kameranın kısa devre yapıp kapandığına bakın.
-  3. `#CAM-04` (Kuzey Tüneli) arızalı olduğu için tek kör nokta rotası: `ATK → B4 → Kuzey Tüneli → M7 → Bakım Holü → R9 → SVR-01` → Kod: **`ELF-317-B4-M7-R9`**.
+  1. İlk parça için Bölüm 2'deki cihaz zimmeti ile sensör kayıtlarını karşılaştırıp ifadesi tamamen çöken kişiyi belirleyin.
+  2. Kat planında kamerasız görünen koridorlar sizi yanıltmasın — o saatte vardiya kayıtlarına göre içeride çalışan veya nöbette olan birileri var mı kontrol edin.
+  3. Bölüm 2'de kısa devre yüzünden geçici olarak kapanan kameranın bulunduğu koridoru takip edin; Teknik Atölye'den Sunucu Odası A'ya giderken geçtiğiniz kapı kodlarını failin kart koduyla birleştirin.

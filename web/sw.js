@@ -1,4 +1,4 @@
-const CACHE_NAME = "kizil-kizak-pwa-v7";
+const CACHE_NAME = "kizil-kizak-pwa-v8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
