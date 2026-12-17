@@ -380,8 +380,52 @@
     requestAnimationFrame(frame);
   }
 
+  // --- ÖZEL ONAY MODALI (window.confirm() yerine şık uygulama içi pencere) ---
+  let pendingConfirmResolve = null;
+
+  function showConfirmModal({ icon = "⚠️", title = "Onay", message = "", badge = "", okText = "Onayla", danger = false }) {
+    const modal = document.getElementById("confirmModal");
+    const iconEl = document.getElementById("confirmModalIcon");
+    const titleEl = document.getElementById("confirmModalTitle");
+    const msgEl = document.getElementById("confirmModalMessage");
+    const badgeEl = document.getElementById("confirmModalBadge");
+    const okBtn = document.getElementById("confirmOkBtn");
+
+    iconEl.textContent = icon;
+    titleEl.textContent = title;
+    msgEl.textContent = message;
+    if (badge) {
+      badgeEl.textContent = badge;
+      badgeEl.classList.remove("hidden");
+    } else {
+      badgeEl.classList.add("hidden");
+    }
+    okBtn.textContent = okText;
+    okBtn.classList.toggle("btn-danger", Boolean(danger));
+    modal.classList.remove("hidden");
+
+    return new Promise((resolve) => {
+      pendingConfirmResolve = resolve;
+    });
+  }
+
+  function resolveConfirmModal(result) {
+    document.getElementById("confirmModal").classList.add("hidden");
+    if (pendingConfirmResolve) {
+      const fn = pendingConfirmResolve;
+      pendingConfirmResolve = null;
+      fn(result);
+    }
+  }
+
+  document.getElementById("confirmCancelBtn").addEventListener("click", () => resolveConfirmModal(false));
+  document.getElementById("confirmOkBtn").addEventListener("click", () => resolveConfirmModal(true));
+  document.getElementById("confirmModal").addEventListener("click", (e) => {
+    if (e.target.id === "confirmModal") resolveConfirmModal(false);
+  });
+
   // URL hash üzerinden aktarılan durum varsa al (#sync=...)
-  function tryImportFromHash() {
+  async function tryImportFromHash() {
     const hash = location.hash || "";
     const match = hash.match(/sync=([A-Za-z0-9_-]+)/);
     if (!match) return;
@@ -390,12 +434,20 @@
       if (!imported) return;
       const shouldApply =
         !state.started ||
-        window.confirm(
-          `"${imported.teamName}" ekibinin aktarılan ilerlemesi yüklensin mi?\n(Bu telefondaki mevcut ilerlemenin üzerine yazılır.)`
-        );
+        (await showConfirmModal({
+          icon: "📤",
+          title: "İlerlemeyi Yükle",
+          message: `"${imported.teamName}" ekibinin aktarılan ilerlemesi yüklensin mi? Bu telefondaki mevcut ilerlemenin üzerine yazılır.`,
+          okText: "Yükle"
+        }));
       if (shouldApply) {
         state = imported;
         saveState();
+        renderUI();
+        if (state.started && !state.solved) {
+          startTimer();
+          acquireWakeLock();
+        }
       }
       if (history && history.replaceState) {
         history.replaceState(null, "", location.pathname + location.search);
@@ -404,7 +456,6 @@
       // Geçersiz aktarım linkini sessizce yoksay
     }
   }
-  tryImportFromHash();
 
   // DOM referansları
   const startScreen = document.getElementById("start-screen");
@@ -824,14 +875,18 @@
 
   // --- İPUCU BUTONLARI (+2 DK CEZA ONAYLI) ---
   document.querySelectorAll(".btn-hint").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const stage = Number(btn.dataset.hintStage);
       const current = state.hintsUsed[stage] || 0;
       if (current >= 3) return;
 
-      const confirmed = window.confirm(
-        `Bölüm ${stage} için ${current + 1}. ipucu açılsın mı?\n(Yarışma puanlamasında +2 dakika ceza eklenir.)`
-      );
+      const confirmed = await showConfirmModal({
+        icon: "💡",
+        title: `Bölüm ${stage} — ${current + 1}. İpucu`,
+        message: "Bu aşama için sıradaki yönlendirme ipucu açılsın mı?",
+        badge: "⏱️ Yarışma süresine +2 dakika ceza eklenir",
+        okText: "İpucunu Aç"
+      });
       if (!confirmed) return;
 
       state.hintsUsed[stage] = current + 1;
@@ -914,8 +969,14 @@
   });
 
   // --- SIFIRLAMA BUTONU ---
-  document.getElementById("resetBtn").addEventListener("click", () => {
-    const ok = window.confirm("Tüm ilerleme, ekip adı, süre ve ipucu sayacı sıfırlansın mı?");
+  document.getElementById("resetBtn").addEventListener("click", async () => {
+    const ok = await showConfirmModal({
+      icon: "↺",
+      title: "Soruşturmayı Sıfırla",
+      message: "Ekip adı, geçen süre, açılan bölümler ve ipucu sayacı tamamen sıfırlansın mı?",
+      okText: "Sıfırla",
+      danger: true
+    });
     if (!ok) return;
     stopTimer();
     releaseWakeLock();
@@ -953,4 +1014,5 @@
     startTimer();
     acquireWakeLock();
   }
+  tryImportFromHash();
 })();

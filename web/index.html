@@ -150,11 +150,28 @@
           <div class="story-beat">
             <strong>📡 Telsiz Notu:</strong> Sunucu Odası A kapı ve bağlantı kayıtları ekrana aktarıldı.
           </div>
-          <pre class="log-block">[24.12 — 21:38:12 UTC+0] KAPI_GİRİŞ    | Oda: SVR-01 (Sunucu Odası A) | Kart: ELF-104 (Elif Karadağ)
-[24.12 — 21:41:05 UTC+0] CİHAZ_BAĞL    | Port: 1225 (USB Bakım Cihazı) | Cihaz Kodu (MAC): A4:C9:12
-[24.12 — 21:42:00 UTC+0] YAMA_YÜKLENDİ | Dosya: rota_tatbikat.patch      | İmza: ekaradag (ROTA-ÇEKİRDEK)
-[24.12 — 21:42:01 UTC+0] KRİTİK_UYARI  | 4 kıtanın koordinatı 0.0000, 0.0000 (Okyanusun Ortası) oldu!
-[24.12 — 21:43:18 UTC+0] KAPI_ÇIKIŞ    | Oda: SVR-01 (Sunucu Odası A) | Kart: ELF-104</pre>
+          <div class="log-list mono">
+            <div class="log-entry">
+              <div class="log-time">[24.12 • 21:38:12 UTC+0] KAPI_GİRİŞ</div>
+              <div class="log-detail">Oda: SVR-01 (Sunucu Odası A) • Kart: ELF-104 (Elif Karadağ)</div>
+            </div>
+            <div class="log-entry">
+              <div class="log-time">[24.12 • 21:41:05 UTC+0] CİHAZ_BAĞL</div>
+              <div class="log-detail">Port: 1225 (USB Bakım Cihazı) • Cihaz Kodu (MAC): A4:C9:12</div>
+            </div>
+            <div class="log-entry">
+              <div class="log-time">[24.12 • 21:42:00 UTC+0] YAMA_YÜKLENDİ</div>
+              <div class="log-detail">Dosya: rota_tatbikat.patch • İmza: ekaradag (ROTA-ÇEKİRDEK)</div>
+            </div>
+            <div class="log-entry log-crit">
+              <div class="log-time">[24.12 • 21:42:01 UTC+0] KRİTİK_UYARI</div>
+              <div class="log-detail">4 kıtanın koordinatı 0.0000, 0.0000 (Okyanusun Ortası) oldu!</div>
+            </div>
+            <div class="log-entry">
+              <div class="log-time">[24.12 • 21:43:18 UTC+0] KAPI_ÇIKIŞ</div>
+              <div class="log-detail">Oda: SVR-01 (Sunucu Odası A) • Kart: ELF-104</div>
+            </div>
+          </div>
 
           <div class="callout-warning">
             <strong>⚠️ KONUM ÇELİŞKİSİ ŞÜPHESİ:</strong>
@@ -183,10 +200,12 @@
         <div id="lock-stage2" class="lock-box hidden">
           <details class="ref-drawer">
             <summary>📄 Bölüm 1 Günlüğünü Hatırla (Sunucu Odası A)</summary>
-            <pre class="log-block ref-log">[21:38:12] KAPI_GİRİŞ    | SVR-01 | Kart: ELF-104 (Elif Karadağ)
-[21:41:05] CİHAZ_BAĞL    | Port: 1225 | Cihaz Kodu (MAC): A4:C9:12
-[21:42:00] YAMA_YÜKLENDİ | rota_tatbikat.patch | İmza: ekaradag
-[21:43:18] KAPI_ÇIKIŞ    | SVR-01 | Kart: ELF-104</pre>
+            <div class="log-list ref-log mono">
+              <div class="log-entry"><div class="log-time">[21:38:12] KAPI_GİRİŞ</div><div class="log-detail">SVR-01 • Kart: ELF-104 (Elif Karadağ)</div></div>
+              <div class="log-entry"><div class="log-time">[21:41:05] CİHAZ_BAĞL</div><div class="log-detail">Port: 1225 • Cihaz Kodu (MAC): A4:C9:12</div></div>
+              <div class="log-entry"><div class="log-time">[21:42:00] YAMA_YÜKLENDİ</div><div class="log-detail">rota_tatbikat.patch • İmza: ekaradag</div></div>
+              <div class="log-entry"><div class="log-time">[21:43:18] KAPI_ÇIKIŞ</div><div class="log-detail">SVR-01 • Kart: ELF-104</div></div>
+            </div>
           </details>
           <p>
             Bölüm 1 günlüğündeki saatleri masadaki delillerle çapraz kontrol ederek 3 parçalı kodu oluşturun:
@@ -228,33 +247,46 @@
           <div class="evidence-grid">
             <div class="subcard">
               <h3>1. USB Bakım Cihazı Zimmet Kaydı</h3>
-              <pre class="log-block">CİHAZ ADI   : KIVILCIM-BRIDGE-07
-CİHAZ KODU  : A4:C9:12
-ZİMMETLİ    : Sena "Kıvılcım" Yılmaz (ELF-317)
-ÖZELLİK     : Personel kartı kopyalama (RFID) modülü dahili.</pre>
+              <div class="kv-list mono">
+                <div class="kv-row"><span class="kv-k">CİHAZ ADI</span><span class="kv-v">KIVILCIM-BRIDGE-07</span></div>
+                <div class="kv-row"><span class="kv-k">CİHAZ KODU</span><span class="kv-v">A4:C9:12</span></div>
+                <div class="kv-row"><span class="kv-k">ZİMMETLİ</span><span class="kv-v">Sena "Kıvılcım" Yılmaz (ELF-317)</span></div>
+                <div class="kv-row"><span class="kv-k">ÖZELLİK</span><span class="kv-v">Personel kartı kopyalama (RFID) modülü dahili.</span></div>
+              </div>
             </div>
 
             <div class="subcard">
               <h3>2. Geyik Ahırı (AHR-03) Sensör Kaydı</h3>
-              <pre class="log-block">SAAT ARALIĞI   : 24.12 — 21:00 ile 22:00 arası
-KAPI GEÇİŞİ    : 0 (Kayıt Yok)
-BAKIM OTURUMU  : 0 (Hiçbir teknisyen bağlanmadı)
-SENSÖR DURUMU  : Normal (Arıza kaydı yok)</pre>
+              <div class="kv-list mono">
+                <div class="kv-row"><span class="kv-k">SAAT ARALIĞI</span><span class="kv-v">24.12 — 21:00 ile 22:00 arası</span></div>
+                <div class="kv-row"><span class="kv-k">KAPI GEÇİŞİ</span><span class="kv-v">0 (Kayıt Yok)</span></div>
+                <div class="kv-row"><span class="kv-k">BAKIM OTURUMU</span><span class="kv-v">0 (Hiçbir teknisyen bağlanmadı)</span></div>
+                <div class="kv-row"><span class="kv-k">SENSÖR DURUMU</span><span class="kv-v">Normal (Arıza kaydı yok)</span></div>
+              </div>
             </div>
           </div>
 
           <div class="subcard" style="margin-top:12px;">
             <h3>3. Ek Güvenlik Kaydı — Arka Ofis "Uslu/Yaramaz" Terminali</h3>
-            <pre class="log-block">SAAT     : 24.12 — 21:40:18
-PERSONEL : Bora Demir (ELF-209)
-İŞLEM    : Kendi adını "Yaramaz" listesinden "Uslu"ya taşımaya çalıştı (Erişim Reddedildi)</pre>
+            <div class="kv-list mono">
+              <div class="kv-row"><span class="kv-k">SAAT</span><span class="kv-v">24.12 — 21:40:18</span></div>
+              <div class="kv-row"><span class="kv-k">PERSONEL</span><span class="kv-v">Bora Demir (ELF-209)</span></div>
+              <div class="kv-row"><span class="kv-k">İŞLEM</span><span class="kv-v">Kendi adını "Yaramaz" listesinden "Uslu"ya taşımaya çalıştı (Erişim Reddedildi)</span></div>
+            </div>
           </div>
 
           <div class="callout-info">
             <strong>🗺️ KAMERA ARIZASI &amp; KÖR NOKTA ROTA ANALİZİ:</strong>
-            <pre class="log-block" style="margin-top:8px;">[24.12 — 21:36:10] KAMERA_ARIZA | #CAM-04 (Kuzey Tüneli): Kısa devre! 21:36–21:46 arası KAYIT YOK.
-[24.12 — 21:37:00] HAREKET_İZİ  | Fail, Teknik Atölye (ATK) çıkışından Sunucu Odası A (SVR-01) kapısına
-                                | hiçbir aktif kameraya VE hiçbir personele/tanığa görünmeden ulaşmıştır!</pre>
+            <div class="log-list mono" style="margin-top:8px;">
+              <div class="log-entry log-crit">
+                <div class="log-time">[24.12 • 21:36:10] KAMERA_ARIZA</div>
+                <div class="log-detail">#CAM-04 (Kuzey Tüneli): Kısa devre! 21:36–21:46 arası KAYIT YOK.</div>
+              </div>
+              <div class="log-entry">
+                <div class="log-time">[24.12 • 21:37:00] HAREKET_İZİ</div>
+                <div class="log-detail">Fail, Teknik Atölye (ATK) çıkışından Sunucu Odası A (SVR-01) kapısına hiçbir aktif kameraya ve hiçbir personele/tanığa görünmeden ulaşmıştır!</div>
+              </div>
+            </div>
             <p style="margin:8px 0 0 0; font-size:13.5px;">
               Failin geçtiği koridor kapılarının tampon belleğinden gizli günlüğü kurtarmak için <strong><code>EVRAK #H6</code></strong>
               (Yerleşke Krokisi) ile masadaki vardiya/kamera kayıtlarını çapraz kontrol edip <strong>Bölüm 3</strong>'ü açın.
@@ -279,9 +311,10 @@ PERSONEL : Bora Demir (ELF-209)
         <div id="lock-stage3" class="lock-box hidden">
           <details class="ref-drawer">
             <summary>📄 Bölüm 2 Kamera Arıza &amp; Rota Notunu Hatırla</summary>
-            <pre class="log-block ref-log">[21:36:10] #CAM-04 (Kuzey Tüneli): Kısa devre! 21:36–21:46 arası KAYIT YOK.
-[21:37:00] Fail, Teknik Atölye (ATK) → Sunucu Odası A (SVR-01) arasında
-           hiçbir aktif kameraya ve hiçbir tanığa görünmeden ilerledi.</pre>
+            <div class="log-list ref-log mono">
+              <div class="log-entry log-crit"><div class="log-time">[21:36:10] #CAM-04 (Kuzey Tüneli)</div><div class="log-detail">Kısa devre! 21:36–21:46 arası KAYIT YOK.</div></div>
+              <div class="log-entry"><div class="log-time">[21:37:00] HAREKET_İZİ</div><div class="log-detail">Fail, ATK → SVR-01 arasında hiçbir aktif kameraya ve tanığa görünmeden ilerledi.</div></div>
+            </div>
           </details>
           <p>
             Failin kimliğini ve kameralara/tanıklara yakalanmadan izlediği koridor rotasını birleştirin:
@@ -330,11 +363,13 @@ PERSONEL : Bora Demir (ELF-209)
 
           <div class="subcard" style="margin-top:14px;">
             <h3>Sistem Otomatik Geri Alma Kaydı</h3>
-            <pre class="log-block">HEDEF BÖLGELER       : Avrupa, Asya, Kuzey Amerika, Afrika
-SUNUCU SAATİ         : UTC+0 (Kuzey Kutbu)
-AYARLANAN HEDEF SAAT : 21:55
-AKTİF TEST AYARI     : YEREL_TEST (UTC+3 / +3 SAAT)
-PLANLANAN GERİ ALMA  : 00:55 (Beklemede — Kalkış: 00:00)</pre>
+            <div class="kv-list mono">
+              <div class="kv-row"><span class="kv-k">HEDEF BÖLGELER</span><span class="kv-v">Avrupa, Asya, Kuzey Amerika, Afrika</span></div>
+              <div class="kv-row"><span class="kv-k">SUNUCU SAATİ</span><span class="kv-v">UTC+0 (Kuzey Kutbu)</span></div>
+              <div class="kv-row"><span class="kv-k">AYARLANAN HEDEF SAAT</span><span class="kv-v">21:55</span></div>
+              <div class="kv-row"><span class="kv-k">AKTİF TEST AYARI</span><span class="kv-v">YEREL_TEST (UTC+3 / +3 SAAT)</span></div>
+              <div class="kv-row"><span class="kv-k">PLANLANAN GERİ ALMA</span><span class="kv-v">00:55 (Beklemede — Kalkış: 00:00)</span></div>
+            </div>
           </div>
 
           <div class="callout-success">
@@ -479,6 +514,22 @@ PLANLANAN GERİ ALMA  : 00:55 (Beklemede — Kalkış: 00:00)</pre>
         <button type="button" id="shareTransferBtn" class="btn-success hidden">📲 Paylaş</button>
       </div>
       <div id="transferFeedback" class="feedback ok" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ÖZEL ONAY MODALI (Tarayıcı confirm() yerine) -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card confirm-card">
+      <div class="confirm-head">
+        <span id="confirmModalIcon" class="confirm-icon">💡</span>
+        <h3 id="confirmModalTitle">Onay</h3>
+      </div>
+      <p id="confirmModalMessage" class="confirm-desc"></p>
+      <div id="confirmModalBadge" class="confirm-badge hidden"></div>
+      <div class="confirm-actions">
+        <button type="button" id="confirmCancelBtn" class="btn-ghost">İptal</button>
+        <button type="button" id="confirmOkBtn" class="btn-primary">Onayla</button>
+      </div>
     </div>
   </div>
 
