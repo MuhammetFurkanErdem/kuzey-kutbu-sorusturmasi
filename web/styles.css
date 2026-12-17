@@ -647,6 +647,16 @@ code {
   margin-bottom: 12px;
 }
 
+.story-beat {
+  background: var(--bg-elev);
+  border-left: 3px solid var(--ice);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
 .log-block {
   background: var(--bg-log);
   border: 1px solid var(--border-log);
@@ -828,6 +838,36 @@ code {
 
 .score-card.highlight strong {
   font-size: 22px;
+  color: var(--pine);
+}
+
+.epilogue-box {
+  margin-top: 16px;
+  text-align: left;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.epilogue-box h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  color: var(--ice);
+}
+
+.epilogue-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.epilogue-list li span.mono {
+  font-weight: 700;
   color: var(--pine);
 }
 

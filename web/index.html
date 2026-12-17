@@ -55,14 +55,15 @@
     <!-- BAŞLANGIÇ / EKİP EKRANI -->
     <section id="start-screen" class="panel active start-panel">
       <div class="start-badge">VAKA #1224 • 24 ARALIK 22:00</div>
-      <h2>Kuzey Kutbu Acil Müdahale Masası</h2>
+      <h2>Kuzey Kutbu Acil Soruşturma Masası</h2>
       <p class="start-lead">
-        Kalkışa 2 saat kala <strong>ROTA-ÇEKİRDEK</strong> kilitlendi; 4 kıtanın hediye koordinatı <code>0.0000, 0.0000</code> (Okyanusun Ortası!) oldu.
+        Pistte 9 ren geyiği koşulmuş, kalkışa 2 saat kala <strong>ROTA-ÇEKİRDEK</strong> kilitlendi ve 4 kıtanın
+        koordinatı <code>0.0000, 0.0000</code> (Okyanusun Ortası) oldu. Gerçeği bulup kalkışı kurtarmak için 2 saatiniz var.
       </p>
 
       <ul class="start-rules">
-        <li>📄 <strong>10 delil kartını</strong> bölüşün — gizli rol veya casus yok.</li>
-        <li>🔓 Kağıtlardaki kodlarla 3 dijital kaydı açın.</li>
+        <li>📄 <strong>10 delil kartını</strong> aranızda bölüşün.</li>
+        <li>🔓 Kağıtlardaki kanıtlarla 3 kilitli kaydı sırayla açın.</li>
         <li>⏱️ Her ipucu <strong>+2 dk ceza</strong> ekler. Süre başlatınca işler.</li>
       </ul>
 
@@ -146,6 +147,9 @@
 
         <div id="content-stage1" class="unlocked-content hidden">
           <div class="unlock-banner">✓ ERİŞİM ONAYLANDI — Sunucu Odası A (SVR-01) Günlüğü Çözüldü</div>
+          <div class="story-beat">
+            <strong>📡 Telsiz Notu:</strong> Sunucu Odası A kapı ve bağlantı kayıtları ekrana aktarıldı.
+          </div>
           <pre class="log-block">[24.12 — 21:38:12 UTC+0] KAPI_GİRİŞ    | Oda: SVR-01 (Sunucu Odası A) | Kart: ELF-104 (Elif Karadağ)
 [24.12 — 21:41:05 UTC+0] CİHAZ_BAĞL    | Port: 1225 (USB Bakım Cihazı) | Cihaz Kodu (MAC): A4:C9:12
 [24.12 — 21:42:00 UTC+0] YAMA_YÜKLENDİ | Dosya: rota_tatbikat.patch      | İmza: ekaradag (ROTA-ÇEKİRDEK)
@@ -217,6 +221,9 @@
 
         <div id="content-stage2" class="unlocked-content hidden">
           <div class="unlock-banner">✓ ERİŞİM ONAYLANDI — Donanım Envanteri ve Sensör Kayıtları Açıldı</div>
+          <div class="story-beat">
+            <strong>📡 Telsiz Notu:</strong> Donanım envanteri, tesis sensörleri ve kamera kayıtları indirildi.
+          </div>
 
           <div class="evidence-grid">
             <div class="subcard">
@@ -237,10 +244,10 @@ SENSÖR DURUMU  : Normal (Arıza kaydı yok)</pre>
           </div>
 
           <div class="subcard" style="margin-top:12px;">
-            <h3>3. Ek Güvenlik Kaydı — Arka Ofis "Uslu/Yaramaz" Terminali (21:40)</h3>
-            <pre class="log-block">PERSONEL : Bora Demir (ELF-209)
-İŞLEM    : Kendi adını "Yaramaz" listesinden "Uslu"ya taşımaya çalıştı (Başarısız!)
-NOT      : ROTA-ÇEKİRDEK sabotajıyla ilgisi yok — utandığı için yerini gizlemiş.</pre>
+            <h3>3. Ek Güvenlik Kaydı — Arka Ofis "Uslu/Yaramaz" Terminali</h3>
+            <pre class="log-block">SAAT     : 24.12 — 21:40:18
+PERSONEL : Bora Demir (ELF-209)
+İŞLEM    : Kendi adını "Yaramaz" listesinden "Uslu"ya taşımaya çalıştı (Erişim Reddedildi)</pre>
           </div>
 
           <div class="callout-info">
@@ -308,6 +315,9 @@ NOT      : ROTA-ÇEKİRDEK sabotajıyla ilgisi yok — utandığı için yerini 
 
         <div id="content-stage3" class="unlocked-content hidden">
           <div class="unlock-banner">✓ ERİŞİM ONAYLANDI — Gizli Geliştirici Günlüğü ve Yama Kaynağı Kurtarıldı</div>
+          <div class="story-beat">
+            <strong>📡 Telsiz Notu:</strong> Kör nokta tampon belleğinden silinmiş geliştirici notu ve geri alma kaydı kurtarıldı.
+          </div>
 
           <div class="subcard">
             <h3>Sena Yılmaz'ın Notu (24 Aralık 21:05)</h3>
@@ -430,6 +440,17 @@ PLANLANAN GERİ ALMA  : 00:55 (Beklemede — Kalkış: 00:00)</pre>
               <span>EKİP DERECESİ</span>
               <strong id="finalRank">--</strong>
             </div>
+          </div>
+
+          <div class="epilogue-box">
+            <h3>📜 24 Aralık Gecesi — Gerçekte Ne Oldu?</h3>
+            <ul class="epilogue-list">
+              <li><span class="mono">21:10</span> — Bütçesi reddedilen Sena (<code>ELF-317</code>), Elif'in masasına bakım kutusu bırakırken kartını gizlice kopyaladı.</li>
+              <li><span class="mono">21:36</span> — <code>#CAM-04</code> kamerasına kısa devre yaptırıp Kuzey Tüneli ve Bakım Holü üzerinden (<code>B4 → M7 → R9</code>) kimseye görünmeden Sunucu Odası A'ya ulaştı.</li>
+              <li><span class="mono">21:40</span> — Aynı dakikalarda Bora (<code>ELF-209</code>) paketleme bandından sıvışıp arka ofiste kendi adını "Yaramaz" listesinden "Uslu"ya taşımaya çalışıyordu; sabotajla ilgisi yoktu.</li>
+              <li><span class="mono">21:42</span> — Sena, 21:55'te kendini geri alacak tatbikat yamasını yükledi; ancak <code>UTC+3</code> test ayarını kapatmayı unutunca geri alma <code>00:55</code>'e (kalkıştan sonraya) kaydı.</li>
+              <li><span class="mono">00:00</span> — Müdahalenizle kilit kalktı, 4 kıtanın rotası düzeldi ve Noel Baba zamanında havalandı. Sena'nın AURORA2 teklifi tatil sonrası usulüne uygun görüşülecek; Bora ise hâlâ Yaramaz listesinde.</li>
+            </ul>
           </div>
 
           <button type="button" id="copyScoreBtn" class="btn-copy">📋 Yarışma Sonucunu Kopyala</button>

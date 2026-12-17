@@ -17,7 +17,7 @@
 | **P3 — Düşük / Opsiyonel** | Ses efektleri, hafif gizleme ve durum aktarımı (3 madde) | `3 / 3` ✅ |
 | **Sprint 6 — Final Cilalama** | Son spoiler temizliği, Wake Lock, konfeti, moderatör skoru & yayın (5 madde) | `5 / 5` ✅ |
 | **Sprint 7 — Oyun Testi Revizyonu** | `#D7` netliği, spoiler/örnek temizliği, Bölüm 3 Kat Planı & Kör Nokta Rotası (4 madde) | `4 / 4` ✅ |
-| **Sprint 8 — Hikaye Anlatımı** | Oyun kağıtlarının ve genel vakanın storytelling kalitesinin yükseltilmesi | `Planlanıyor` |
+| **Sprint 8 — Hikaye Anlatımı** | Dengeli ton, sorgu tutanağı, diegetik kağıtlar + web perde geçişleri & epilog (5 madde) | `5 / 5` ✅ |
 
 ---
 
@@ -236,3 +236,29 @@ Gerçek oyun testi sonrasında tespit edilen belirsizliklerin giderilmesi ve Bö
 - [x] **S7.4 — Cevap/ipucu sızdıran örnek placeholder, saat ve kullanım notlarının temizlenmesi**
   - **Etkilenen Dosyalar:** `web/index.html`, `printables/daginik_delil_dosyasi.html`
   - **Çözüm:** Bölüm 1 uyarısındaki `(21:38–21:43)` saati, `#input-stage2` (`Örn: XXX-00-ELF-000-00`), `#input-stage3` (`Örn: ELF-000-XXXXXXX`) örnek formatları ve `#H6`'daki `Kullanım: ...` açıklaması tamamen kaldırıldı.
+
+---
+
+## Sprint 8 — Hikaye Anlatımı (Storytelling) Güçlendirmesi
+
+Dengeli (ne çok kuru ne aşırı sulu) dedektiflik tonu ve gerçekçi belge kimlikleriyle kağıtların ve web deneyiminin hikayesel derinliğini artırma.
+
+- [x] **S8.1 — Sinematik açılış kancası (`EVRAK #K0`)**
+  - **Etkilenen Dosyalar:** `printables/daginik_delil_dosyasi.html`, `printables/ortak_sorusturma_panosu.html`
+  - **Çözüm:** `#K0` kırmızı alarm şeritli **Acil Görev Emri** haline getirildi; pistte bekleyen 9 ren geyiği ve suçlamayı reddeden Elif sahnesiyle ilk 10 saniyede aciliyet kuruldu.
+
+- [x] **S8.2 — Karakterli kısa sorgu tutanağı (`EVRAK #E3`)**
+  - **Etkilenen Dosyalar:** `printables/daginik_delil_dosyasi.html`
+  - **Çözüm:** 5 şüpheli için güvenlik sorgusu formatında kendi ses tonunda ifadeler ve ince göndermeler eklendi (geri bildirim üzerine yapay tavır etiketleri çıkarıldı).
+
+- [x] **S8.3 — Diegetik belge kimlikleri (Tüm 10 kart)**
+  - **Etkilenen Dosyalar:** `printables/daginik_delil_dosyasi.html`
+  - **Çözüm:** `#A1` yazıcı dökümü, `#B4` kokpit telemetrisi, `#C2`/`#H6` teknik mavi kroki, `#D7` kantin servis peçetesi, `#F5` CCTV `● REC` kamera çerçevesi, `#G8` nöbetçi vardiya defteri ve `#J9` Yönetim Kurulu antetli yırtık karar + el yazısı `"GÖRECEKSİNİZ!"` notu stillendirildi.
+
+- [x] **S8.4 — Web terminalinde perde geçişleri (`Bölüm 1–2–3` açılış anonsları + dengeli açılış sahnesi)**
+  - **Etkilenen Dosyalar:** `web/index.html`, `web/styles.css`
+  - **Çözüm:** Başlangıç ekranı 9 ren geyiği ve Elif sahnesiyle güçlendirildi; Bölüm 1, 2 ve 3 kilit açılışlarına 2 cümlelik dengeli **📡 Telsiz Notu** perde geçişleri eklendi.
+
+- [x] **S8.5 — Zafer ekranına "O Gece Gerçekte Ne Oldu?" Epilogu**
+  - **Etkilenen Dosyalar:** `web/index.html`, `web/styles.css`, `web/sw.js`
+  - **Çözüm:** Zafer ekranına `21:10 → 00:00` arası tüm olayları (Sena'nın kart kopyalaması, `#CAM-04`, Bora'nın Uslu listesi sırrı, `+3 saat` hatası ve Noel kalkışı) bağlayan 5 maddelik kronolojik epilog eklendi (`sw.js` `v6`).

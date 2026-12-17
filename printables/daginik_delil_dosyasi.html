@@ -189,6 +189,115 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
+    /* Diegetik Belge Kimlikleri */
+    .card-urgent {
+      border-top: 6px solid var(--accent);
+      background: #fffaf9;
+    }
+
+    .card-printout {
+      background: #f8fafc;
+      border-left: 6px dotted #334155;
+      border-right: 6px dotted #334155;
+    }
+
+    .card-blueprint {
+      background: #f4f8fc;
+    }
+
+    .card-dossier {
+      background: #fdfbf7;
+    }
+
+    .card-ledger {
+      background: #fafaf9;
+    }
+
+    .card-torn {
+      background: #fefdfb;
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      border-top: 1px solid #d1d5db;
+      margin-top: 8px;
+      padding-top: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cctv-box {
+      border: 1.5px solid #111827;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+
+    .cctv-bar {
+      background: #111827;
+      color: #f9fafb;
+      padding: 4px 10px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cctv-rec {
+      color: #fca5a5;
+    }
+
+    .cctv-body {
+      padding: 8px 10px;
+    }
+
+    .napkin-brand {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #92400e;
+      opacity: 0.7;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .napkin-scribble {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    .red-scribble {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(-2deg);
+    }
+
+    .board-letterhead {
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #374151;
+      border-bottom: 1px double #4b5563;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
     .cut-label {
       position: absolute;
       top: -10px;
@@ -344,11 +453,12 @@
     }
 
     .torn-box {
-      border-top: 3px dotted var(--accent);
-      border-bottom: 3px dotted var(--accent);
+      border-top: 4px dashed var(--accent);
+      border-bottom: 4px dashed var(--accent);
       background: #fafaf9;
-      padding: 12px 16px;
+      padding: 10px 14px;
       margin-top: 8px;
+      position: relative;
     }
 
     .note-box {
@@ -487,9 +597,30 @@
       }
 
       .suspect-item {
-        padding: 5px 0;
-        font-size: 11.8px;
-        line-height: 1.35;
+        padding: 4px 0;
+        font-size: 11.4px;
+        line-height: 1.32;
+      }
+
+      .meta-strip {
+        margin-top: 5px;
+        padding-top: 3px;
+        font-size: 9.5px;
+      }
+
+      .napkin-brand {
+        font-size: 9px;
+        margin-bottom: 2px;
+      }
+
+      .board-letterhead {
+        font-size: 10.5px;
+        margin-bottom: 5px;
+      }
+
+      .red-scribble {
+        font-size: 13px;
+        margin-top: 2px;
       }
 
       .note-box {
@@ -537,25 +668,29 @@
   <div class="sheet-container" id="sheetContainer">
 
     <!-- EVRAK #K0 -->
-    <article class="evidence-card" data-order="0" data-fixed="true">
+    <article class="evidence-card card-urgent" data-order="0" data-fixed="true">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag red">EVRAK #K0 — ACİL BRİFİNG</span>
-          <h2 class="card-title">Kuzey Kutbu Acil Siber Müdahale Masasına</h2>
+          <span class="doc-tag red">EVRAK #K0 — ACİL GÖREV EMRİ</span>
+          <h2 class="card-title">Kuzey Kutbu Acil Soruşturma Masasına</h2>
         </div>
         <div class="stamp">24 ARALIK 22:00</div>
       </div>
       <div class="qr-brief-grid">
         <div>
           <p style="margin-top:0;">
-            <strong>Olay:</strong> Kalkışa <strong>2 saat</strong> kala <strong>ROTA-ÇEKİRDEK</strong> kilitlendi, hediye koordinatları sıfırlandı.
+            <strong>Acil Durum:</strong> Pistte 9 ren geyiği koşulmuş, Noel Baba kalkışa <strong>2 saat</strong> kala son
+            kontrolde. Ancak merkezi rota motoru <strong>ROTA-ÇEKİRDEK</strong> aniden kilitlendi ve 4 kıtanın teslimat
+            koordinatı okyanusun ortasına sıfırlandı.
           </p>
           <p>
-            <strong>Kural:</strong> Gizli rol veya casus yok — tüm masa tek ekip. 10 kartı bölüşün, bulduklarınızı <strong>Ortak Pano</strong>'ya not edin.
+            Kalkışı kurtarmak için <strong>2 saatiniz</strong> var; olayın arkasındaki faili, yöntemi ve kilitlenme nedenini ortaya çıkarın.
           </p>
           <div class="note-box">
-            <strong>Başlangıç:</strong> Masa başına <strong>1 telefondan</strong> QR kodu okutup terminali açın; kağıtlardaki kodlarla kilitli kayıtları çözün.
+            <strong>Görev &amp; Kural:</strong> Tüm masa tek ekip. 10 delil kartını bölüşün,
+            bulduklarınızı <strong>Ortak Pano</strong>'ya not edin ve <strong>masa başına 1 telefondan</strong> QR kodu
+            okutarak dijital kayıtları sırayla açın.
           </div>
         </div>
         <div class="qr-box">
@@ -567,14 +702,18 @@
           <div id="qrUrlLabel" class="qr-url-label mono"></div>
         </div>
       </div>
+      <div class="meta-strip">
+        <span>DOSYA NO: KZK-1224-ACİL</span>
+        <span>ONAY: KUZEY KUTBU GÜVENLİK KOORDİNATÖRLÜĞÜ</span>
+      </div>
     </article>
 
     <!-- EVRAK #A1 -->
-    <article class="evidence-card" data-order="1">
+    <article class="evidence-card card-printout" data-order="1">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag">EVRAK #A1 — SİSTEM ÇÖKME RAPORU</span>
+          <span class="doc-tag">EVRAK #A1 — SİSTEM ÇÖKME DÖKÜMÜ</span>
           <h2 class="card-title">ROTA-ÇEKİRDEK Kritik Kilitlenme Çıktısı (ERR-1224)</h2>
         </div>
         <div class="stamp">KRİTİK HATA</div>
@@ -587,6 +726,10 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
 >>> BÖLÜM 1 ERİŞİM KODU <<<
     [Bakım Portu]-[Bozulan Kıta Sayısı]-[Çekirdek Kodu]
     Biçim: XXXX-X-XXXXX</div>
+      <div class="meta-strip">
+        <span>KAYNAK: SVR-01 YAZICI #1</span>
+        <span>OTOMATİK ACİL DÖKÜM • 21:42:03 UTC+0</span>
+      </div>
     </article>
 
     <!-- EVRAK #B4 -->
@@ -594,13 +737,13 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag green">EVRAK #B4 — KÜRESEL DAĞITIM HARİTASI</span>
+          <span class="doc-tag green">EVRAK #B4 — KIZAK KOKPİT TELEMETRİSİ</span>
           <h2 class="card-title">Noel Baba Kızağı — 21:43 Anlık Koordinat Durumu</h2>
         </div>
-        <div class="stamp">ANOMALİ</div>
+        <div class="stamp">KALKIŞ DURDURULDU</div>
       </div>
       <p style="margin:0 0 4px 0; font-size:12.5px;">
-        <strong>0.0000, 0.0000 (Okyanusun Ortası!)</strong> olarak sıfırlanan kıtalara hediye dağıtımı durdu:
+        Kalkışa 2 saat kala kokpit ekranı alarm verdi — <strong>0.0000, 0.0000 (Okyanusun Ortası)</strong> olan kıtalara dağıtım kilitlendi:
       </p>
       <div class="svg-box svg-map">
         <svg viewBox="0 0 640 148" role="img" aria-label="6 kıta dağıtım durumu haritası">
@@ -703,14 +846,14 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
     </article>
 
     <!-- EVRAK #C2 -->
-    <article class="evidence-card" data-order="3">
+    <article class="evidence-card card-blueprint" data-order="3">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
           <span class="doc-tag">EVRAK #C2 — BAĞLANTI &amp; BAKIM ŞEMASI</span>
           <h2 class="card-title">Sunucu Odası A (SVR-01) — Fiziksel Bağlantı Kroki</h2>
         </div>
-        <div class="stamp green">TEKNİK KROKİ</div>
+        <div class="stamp green">BAKIM ARŞİVİ</div>
       </div>
       <div class="svg-box svg-topo">
         <svg viewBox="0 0 640 168" role="img" aria-label="Sunucu Odası A fiziksel bağlantı şeması">
@@ -760,57 +903,58 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
     <article class="evidence-card napkin" data-order="4">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="coffee-stain"></div>
+      <div class="napkin-brand">❄ Kuzey Kutbu Sıcak Çikolata Kantini — Servis Peçetesi ❄</div>
       <div class="card-header">
         <div>
-          <span class="doc-tag">EVRAK #D7 — KAFETERYA PEÇETESİ</span>
-          <h2 class="card-title">Kahve Lekeli Geliştirici Oturum Notu</h2>
+          <span class="doc-tag">EVRAK #D7 — KANTİN PEÇETESİ</span>
+          <h2 class="card-title">Sıcak Çikolata Lekeli Geliştirici Notu</h2>
         </div>
         <div class="stamp">EL YAZISI</div>
       </div>
-      <p style="margin:0 0 8px 0; font-size:13px;">
-        <em>Sunucu Odası A masasında bulunan sıcak çikolata lekeli kontrol notu:</em>
+      <p class="napkin-scribble" style="margin:0 0 6px 0; font-size:13px;">
+        Sunucu Odası A masasının kenarında bulundu — alelacele alınmış oturum kontrol listesi:
       </p>
-      <ul class="mono" style="font-size:13.5px; line-height:1.8; margin:0; padding-left:20px;">
+      <ul class="mono" style="font-size:13.5px; line-height:1.75; margin:0; padding-left:20px;">
         <li>[20:45] — Uslu/Yaramaz veritabanı mühürlendi.</li>
         <li>[20:20] — Uydu bağlantısı doğrulandı.</li>
         <li>[20:55] — Paketleme bandı bekleme moduna alındı.</li>
         <li>[20:10] — Kurulum kontrolü tamamlandı.</li>
         <li>[20:35] — Termal sensör sıfırlandı.</li>
       </ul>
-      <div class="note-box" style="background:#fef9c3; border-left-color:#854d0e;">
-        <em>"Çekirdek kodunu (5 harf) unutanlara: <strong>İlk saatten son saate (en erken → en geç)</strong> diz, baş harfleri oku!"</em>
+      <div class="note-box napkin-scribble" style="background:#fef9c3; border-left-color:#854d0e;">
+        "Çekirdek kodunu (5 harf) unutanlara: <strong>İlk saatten son saate (en erken → en geç)</strong> diz, baş harfleri oku!"
       </div>
     </article>
 
     <!-- EVRAK #E3 -->
-    <article class="evidence-card" data-order="5">
+    <article class="evidence-card card-dossier" data-order="5">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag red">EVRAK #E3 — ŞÜPHELİ İFADE TUTANAKLARI</span>
-          <h2 class="card-title">24 Aralık 21:00–22:00 Arası Personel Beyanları</h2>
+          <span class="doc-tag red">EVRAK #E3 — GÜVENLİK SORGU TUTANAĞI</span>
+          <h2 class="card-title">24 Aralık 21:00–22:00 Personel İfade Özetleri</h2>
         </div>
-        <div class="stamp">İFADE ÖZETİ</div>
+        <div class="stamp">SORGU DOSYASI</div>
       </div>
       <div class="suspect-item">
         <strong>1. Elif "Elfi" Karadağ</strong> (<span class="mono">ELF-104</span> • Baş Rota Mimarı):
-        <em>"21:10'da Sena bakım kutusu bıraktı, sonra kartım ortadan kayboldu. 21:35–21:48 arası Kantin'de Mert'le sıcak çikolata içiyordum!"</em>
+        <em>"21:10 civarı masama teknik bakım kutusu bırakıldı, o arada kartım kaybolmuş. 21:35–21:48 arası Kantin'deydim; Sunucu Odası'na girmediğimi ispatlayabilirim."</em>
       </div>
       <div class="suspect-item">
         <strong>2. Bora "Buzul" Demir</strong> (<span class="mono">ELF-209</span> • Veri Tabanı):
-        <em>"21:15'te yedeği başlattım. 21:30–21:50 arası aralıksız Paketleme Bandı'ndaydım — işçiler şahidim, hiç ayrılmadım!"</em>
+        <em>"21:15'te günlük yedeği başlattım. 21:30–21:50 arası Paketleme Bandı'ndaki barkod tarayıcıyla ilgilendim — işçiler şahidim."</em>
       </div>
       <div class="suspect-item">
         <strong>3. Sena "Kıvılcım" Yılmaz</strong> (<span class="mono">ELF-317</span> • Ağ &amp; Donanım):
-        <em>"21:00–22:00 arası hep Geyik Ahırı'ndaydım, sensörleri ve USB bakım cihazımı orada test ettim. Sunucu Odası'na uğramadım."</em>
+        <em>"21:00–22:00 arası kesintisiz Geyik Ahırı'ndaydım; sensör hattını ve USB bakım cihazımı orada test ettim."</em>
       </div>
       <div class="suspect-item">
         <strong>4. Mert "Çıngırak" Arslan</strong> (<span class="mono">ELF-422</span> • Lojistik Şefi):
-        <em>"21:20'de etiketleri bastım, 21:35'te Kantin'e geçtim. Alarm çalana kadar Elif'le aynı masadaydık."</em>
+        <em>"21:20'de etiketleri bastım, 21:35'te mola verip Kantin'e geçtim. Alarm çalana kadar Elif'le aynı masadaydık."</em>
       </div>
       <div class="suspect-item">
         <strong>5. Zeynep "Kutup" Kaya</strong> (<span class="mono">ELF-508</span> • YZ Analisti):
-        <em>"21:00'de modeli dondurdum. 21:35–21:45 arası Evrak Arşivi'nde nöbetçi güvenlikle raporları mühürledim."</em>
+        <em>"21:00'de Uslu/Yaramaz modelini kilitledim. 21:35–21:45 arası Arşiv'de Güvenlik #09'la yıl sonu raporlarını mühürledim."</em>
       </div>
     </article>
 
@@ -819,10 +963,10 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag green">EVRAK #F5 — KANTİN POS FİŞİ &amp; KAMERA ÖZETİ</span>
-          <h2 class="card-title">Fiziksel Doğrulama Kanıtı (21:35–21:48)</h2>
+          <span class="doc-tag green">EVRAK #F5 — KANTİN POS FİŞİ &amp; CCTV KAYDI</span>
+          <h2 class="card-title">Kantin Kasa Fişi ve Kamera Kaydı</h2>
         </div>
-        <div class="stamp green">DOĞRULANDI</div>
+        <div class="stamp green">KANTİN KAYDI</div>
       </div>
       <div class="two-col">
         <div class="receipt">
@@ -838,29 +982,32 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
           2x Tarçınlı Sıcak Çikolata ..... 0 ❄<br />
           2x Zencefilli Kurabiye ......... 0 ❄
           <div class="receipt-divider"></div>
-          KASİYER NOTU: "Elif Hanım bizzat aldı,<br />
-          yanında Mert Bey vardı."
+          FİŞ NO: #2412-088 • İYİ NÖBETLER
         </div>
-        <div>
-          <h3 style="margin:0 0 6px 0; font-size:14px;">Kamera #CAM-KNT2 Özeti</h3>
-          <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.65;">
-            <li><strong>21:35:10</strong> — Elif (<span class="mono">ELF-104</span>) ve Mert (<span class="mono">ELF-422</span>) Kantin'e girdi.</li>
-            <li><strong>21:39:04</strong> — Elif kasada kartını okuttu.</li>
-            <li><strong>21:48:22</strong> — Alarm çalınca ikisi birlikte koşarak çıktı.</li>
-          </ul>
+        <div class="cctv-box">
+          <div class="cctv-bar">
+            <span class="cctv-rec">● REC &nbsp; #CAM-KNT2</span>
+            <span>24.12 • KANTİN</span>
+          </div>
+          <div class="cctv-body">
+            <ul style="margin:0; padding-left:18px; font-size:12.8px; line-height:1.65;">
+              <li><strong class="mono">21:35:10</strong> — Elif (<span class="mono">ELF-104</span>) ve Mert (<span class="mono">ELF-422</span>) içeri girdi.</li>
+              <li><strong class="mono">21:48:22</strong> — Acil durum sireniyle birlikte çıkış yaptılar.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </article>
 
     <!-- EVRAK #G8 -->
-    <article class="evidence-card" data-order="7">
+    <article class="evidence-card card-ledger" data-order="7">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag">EVRAK #G8 — TESİS KODLARI &amp; VARDİYA ÇİZELGESİ</span>
-          <h2 class="card-title">Kuzey Kutbu Yerleşke Kodları ve Tanıklı Vardiya Kayıtları</h2>
+          <span class="doc-tag">EVRAK #G8 — YERLEŞKE KODLARI &amp; VARDİYA DEFTERİ</span>
+          <h2 class="card-title">Nöbetçi Amirliği — Birim Kodları ve Tanıklı Kayıtlar</h2>
         </div>
-        <div class="stamp green">RESMİ KAYIT</div>
+        <div class="stamp green">RESMİ DEFTER</div>
       </div>
       <div class="two-col">
         <div>
@@ -904,17 +1051,21 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
           </table>
         </div>
       </div>
+      <div class="meta-strip">
+        <span>NÖBET VARDİYASI: 24 ARALIK GECE</span>
+        <span>İMZA: NÖBETÇİ GÜVENLİK #09</span>
+      </div>
     </article>
 
     <!-- EVRAK #H6 -->
-    <article class="evidence-card" data-order="8">
+    <article class="evidence-card card-blueprint" data-order="8">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
           <span class="doc-tag">EVRAK #H6 — KUZEY KUTBU YERLEŞKE KROKİSİ</span>
           <h2 class="card-title">Gece Güvenlik Kameraları &amp; Koridor Kapı Kodları</h2>
         </div>
-        <div class="stamp">KAT PLANI</div>
+        <div class="stamp">KAT PLANI • 1:200</div>
       </div>
       <div class="svg-box svg-floor">
         <svg viewBox="0 0 640 218" role="img" aria-label="Kuzey Kutbu yerleşke kat planı, kameralar ve koridor kapı kodları">
@@ -1025,29 +1176,31 @@ TESPİT  : Yetkisiz yama algılandı — Bölüm 1 günlüğü şifrelendi.
     </article>
 
     <!-- EVRAK #J9 -->
-    <article class="evidence-card" data-order="9">
+    <article class="evidence-card card-torn" data-order="9">
       <span class="cut-label">✂ Kesim Çizgisi</span>
       <div class="card-header">
         <div>
-          <span class="doc-tag red">EVRAK #J9 — YIRTIK YÖNETİM KURULU MEKTUBU</span>
-          <h2 class="card-title">Proje Bütçe Değerlendirme Kararı (Kısmen Yırtılmış)</h2>
+          <span class="doc-tag red">EVRAK #J9 — YIRTIK YÖNETİM KURULU KARARI</span>
+          <h2 class="card-title">Proje Bütçe Değerlendirme Tutanağı (Çöp Sepetinden)</h2>
         </div>
         <div class="stamp">REDDEDİLDİ</div>
       </div>
       <div class="torn-box">
-        <p style="margin:0 0 6px 0; font-size:12px; color:#6b7280;" class="mono">
-          [... ALICI İSMİ YIRTILMIŞ ...]
+        <div class="board-letterhead">Kuzey Kutbu Yönetim Kurulu • Karar #12-08</div>
+        <p style="margin:0 0 6px 0; font-size:11.5px; color:#6b7280;" class="mono">
+          [... ÜST KENAR VE ALICI İSMİ YIRTILMIŞ ...]
         </p>
         <p style="margin:0 0 6px 0; font-size:13.5px;">
           <strong>Konu:</strong> <em><span class="mono">[PROJE KODU YIRTILMIŞ]</span> — Yedek Rota Mimarisi</em>
         </p>
         <p style="margin:0 0 6px 0; font-size:13.5px;">
-          Yeni yedek rota mimarisi teklifiniz ve ek bütçe talebiniz <strong>reddedilmiştir</strong>.
-          Mevcut <strong>ROTA-ÇEKİRDEK</strong> sisteminde somut bir açık veya çökme kanıtlanmadıkça geçiş yapılmayacaktır.
+          Yeni yedek rota mimarisi teklifiniz ve ek donanım bütçe talebiniz kurul tarafından <strong>reddedilmiştir</strong>.
+          Mevcut <strong>ROTA-ÇEKİRDEK</strong> sisteminde somut bir açık veya kritik çökme kanıtlanmadıkça geçiş yapılmayacaktır.
         </p>
-        <p style="margin:0; font-size:12px; color:#991b1b; font-weight:700;" class="mono">
-          [... İMZA YIRTILMIŞ — KENARDA KIRMIZI KALEMLE: "GÖRECEKSİNİZ!" ...]
-        </p>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:11.5px; color:#6b7280;" class="mono">[... İMZA BLOĞU YIRTILMIŞ ...]</span>
+          <span class="red-scribble">"GÖRECEKSİNİZ!"</span>
+        </div>
       </div>
     </article>
 
