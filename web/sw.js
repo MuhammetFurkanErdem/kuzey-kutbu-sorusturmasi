@@ -1,4 +1,4 @@
-const CACHE_NAME = "kizil-kizak-pwa-v9";
+const CACHE_NAME = "kizil-kizak-pwa-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -39,6 +39,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.includes("moderator") || url.pathname === "/mod") return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

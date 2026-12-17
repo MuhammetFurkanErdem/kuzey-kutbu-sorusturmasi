@@ -116,8 +116,14 @@
     return sha256Hex(`${HASH_SALT}:${key}:${value}`);
   }
 
+  function generateTeamId() {
+    const rand = Math.random().toString(36).slice(2, 8);
+    return `t_${Date.now().toString(36)}_${rand}`;
+  }
+
   function defaultState() {
     return {
+      teamId: generateTeamId(),
       teamName: "",
       started: false,
       startedAt: null,
@@ -140,6 +146,7 @@
       return {
         ...base,
         ...parsed,
+        teamId: parsed.teamId || base.teamId,
         unlocked: { ...base.unlocked, ...(parsed.unlocked || {}) },
         hintsUsed: { ...base.hintsUsed, ...(parsed.hintsUsed || {}) }
       };
@@ -242,6 +249,7 @@
   // --- CİHAZLAR ARASI DURUM AKTARIMI (BASE64URL) ---
   function encodeSyncPayload(s) {
     const compact = {
+      id: s.teamId || generateTeamId(),
       t: (s.teamName || "Kutup Ekibi").slice(0, 40),
       sa: s.startedAt || Date.now(),
       fa: s.finishedAt || 0,
@@ -271,6 +279,7 @@
     const u = Number(data.u) || 0;
     const h = Array.isArray(data.h) ? data.h : [0, 0, 0];
     return {
+      teamId: data.id ? String(data.id).slice(0, 48) : generateTeamId(),
       teamName: String(data.t || "Kutup Ekibi").slice(0, 40),
       started: true,
       startedAt: data.sa,
@@ -286,6 +295,49 @@
       solved: Boolean(data.s)
     };
   }
+
+  // --- CANLI MODERATÖR TABLOSUNA OTOMATİK GÖNDERİM (SESSİZ & ÇEVRİMDIŞI DOSTU) ---
+  async function syncScoreToServer() {
+    if (!state.started || !state.startedAt) return;
+    if (location.protocol !== "https:" && location.protocol !== "http:") return;
+
+    const syncNote = document.getElementById("syncStatusNote");
+    const payload = {
+      teamId: state.teamId || generateTeamId(),
+      teamName: state.teamName || "Kutup Ekibi",
+      startedAt: state.startedAt,
+      finishedAt: state.finishedAt,
+      unlockedCount: [1, 2, 3].filter((s) => state.unlocked[s]).length,
+      hints: totalHintsCount(),
+      solved: Boolean(state.solved)
+    };
+
+    try {
+      const resp = await fetch("./api/scores", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (resp.ok && state.solved && syncNote) {
+        syncNote.textContent = "✓ Sonucunuz moderatörün canlı liderlik tablosuna otomatik iletildi!";
+        syncNote.classList.remove("hidden", "offline");
+      } else if (!resp.ok && state.solved && syncNote) {
+        syncNote.textContent = "ℹ️ Canlı sunucuya ulaşılamadı — sonucu kopyalayarak moderatöre gösterebilirsiniz.";
+        syncNote.classList.remove("hidden");
+        syncNote.classList.add("offline");
+      }
+    } catch {
+      if (state.solved && syncNote) {
+        syncNote.textContent = "ℹ️ Çevrimdışı mod — internet gelince sonucunuz otomatik iletilir.";
+        syncNote.classList.remove("hidden");
+        syncNote.classList.add("offline");
+      }
+    }
+  }
+
+  window.addEventListener("online", () => {
+    if (state.started) syncScoreToServer();
+  });
 
   let state = loadState();
   let timerInterval = null;
@@ -804,10 +856,12 @@
   document.getElementById("startForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const input = document.getElementById("teamNameInput");
+    state.teamId = state.teamId || generateTeamId();
     state.teamName = input.value.trim() || "Kutup Ekibi";
     state.started = true;
     state.startedAt = Date.now();
     saveState();
+    syncScoreToServer();
     playSound("unlock");
     switchTab("stage1");
     renderUI();
@@ -835,6 +889,7 @@
       if (digest === SOLUTION_HASHES[stage]) {
         state.unlocked[stage] = true;
         saveState();
+        syncScoreToServer();
         msg.className = "feedback ok";
         msg.textContent = "Erişim kodu doğrulandı!";
         playSound("unlock");
@@ -891,6 +946,7 @@
 
       state.hintsUsed[stage] = current + 1;
       saveState();
+      syncScoreToServer();
       playSound("hint");
       renderUI();
     });
@@ -926,6 +982,7 @@
       stopTimer();
       releaseWakeLock();
       saveState();
+      syncScoreToServer();
       msg.textContent = "";
       playSound("victory");
       renderUI();
@@ -996,6 +1053,8 @@
       const el = document.getElementById(id);
       if (el) el.textContent = "";
     });
+    const syncNote = document.getElementById("syncStatusNote");
+    if (syncNote) syncNote.classList.add("hidden");
     document.getElementById("finalForm").reset();
     switchTab("stage1");
     renderUI();
@@ -1010,6 +1069,9 @@
   }
 
   renderUI();
+  if (state.started) {
+    syncScoreToServer();
+  }
   if (state.started && !state.solved) {
     startTimer();
     acquireWakeLock();

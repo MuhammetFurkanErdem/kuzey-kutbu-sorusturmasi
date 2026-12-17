@@ -1,14 +1,12 @@
 {
-  "redirects": [
+  "rewrites": [
     {
-      "source": "/moderator.html",
-      "destination": "/",
-      "permanent": false
+      "source": "/mod",
+      "destination": "/moderator.html"
     },
     {
       "source": "/moderator",
-      "destination": "/",
-      "permanent": false
+      "destination": "/moderator.html"
     }
   ],
   "headers": [
